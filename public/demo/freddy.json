@@ -1,0 +1,2793 @@
+{
+ "source": "demo",
+ "displayName": "Demo athlete (synthetic data)",
+ "timezone": "Europe/Amsterdam",
+ "dateRange": {
+  "start": "2026-05-19",
+  "end": "2026-07-17"
+ },
+ "daily": [
+  {
+   "date": "2026-05-19",
+   "restingHR": 61.7,
+   "hrv": 45.4,
+   "hrvType": "rmssd",
+   "sleepMinutes": 429,
+   "sleepScore": 88,
+   "steps": 11625,
+   "activeCalories": 488,
+   "azm": 5,
+   "spo2": 96.6,
+   "respiratoryRate": 12.0,
+   "vo2max": 48.1
+  },
+  {
+   "date": "2026-05-20",
+   "restingHR": 59.0,
+   "hrv": 47.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 458,
+   "sleepScore": 97,
+   "steps": 8875,
+   "activeCalories": 372,
+   "azm": 38,
+   "spo2": 96.0,
+   "respiratoryRate": 11.7,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-05-21",
+   "restingHR": 61.2,
+   "hrv": 45.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 433,
+   "sleepScore": 87,
+   "steps": 10571,
+   "activeCalories": 443,
+   "azm": 40,
+   "spo2": 96.7,
+   "respiratoryRate": 12.1,
+   "vo2max": 48.0
+  },
+  {
+   "date": "2026-05-22",
+   "restingHR": 61.3,
+   "hrv": 53.9,
+   "hrvType": "rmssd",
+   "sleepMinutes": 363,
+   "sleepScore": 80,
+   "steps": 7715,
+   "activeCalories": 324,
+   "azm": 44,
+   "spo2": 96.0,
+   "respiratoryRate": 11.6,
+   "vo2max": 48.7
+  },
+  {
+   "date": "2026-05-23",
+   "restingHR": 56.8,
+   "hrv": 48.9,
+   "hrvType": "rmssd",
+   "sleepMinutes": 336,
+   "sleepScore": 65,
+   "steps": 15193,
+   "activeCalories": 638,
+   "azm": 16,
+   "spo2": 95.9,
+   "respiratoryRate": 11.0,
+   "vo2max": 48.2,
+   "weightKg": 76.34,
+   "bodyFatPct": 17.7
+  },
+  {
+   "date": "2026-05-24",
+   "restingHR": 59.1,
+   "hrv": 47.0,
+   "hrvType": "rmssd",
+   "sleepMinutes": 409,
+   "sleepScore": 89,
+   "steps": 9617,
+   "activeCalories": 403,
+   "azm": 22,
+   "spo2": 96.2,
+   "respiratoryRate": 10.9,
+   "vo2max": 47.8
+  },
+  {
+   "date": "2026-05-25",
+   "restingHR": 56.5,
+   "hrv": 48.7,
+   "hrvType": "rmssd",
+   "sleepMinutes": 455,
+   "sleepScore": 87,
+   "steps": 10165,
+   "activeCalories": 426,
+   "azm": 10,
+   "spo2": 96.2,
+   "respiratoryRate": 12.3,
+   "vo2max": 47.2
+  },
+  {
+   "date": "2026-05-26",
+   "restingHR": 54.5,
+   "hrv": 59.9,
+   "hrvType": "rmssd",
+   "sleepMinutes": 426,
+   "sleepScore": 86,
+   "steps": 8999,
+   "activeCalories": 377,
+   "azm": 15,
+   "spo2": 96.7,
+   "respiratoryRate": 13.6,
+   "vo2max": 48.0
+  },
+  {
+   "date": "2026-05-27",
+   "restingHR": 57.4,
+   "hrv": 55.6,
+   "hrvType": "rmssd",
+   "sleepMinutes": 464,
+   "sleepScore": 97,
+   "steps": 7204,
+   "activeCalories": 302,
+   "azm": 58,
+   "spo2": 97.3,
+   "respiratoryRate": 13.7,
+   "vo2max": 49.0
+  },
+  {
+   "date": "2026-05-28",
+   "restingHR": 54.7,
+   "hrv": 47.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 427,
+   "sleepScore": 77,
+   "steps": 9257,
+   "activeCalories": 388,
+   "azm": 64,
+   "spo2": 96.3,
+   "respiratoryRate": 12.9,
+   "vo2max": 48.6
+  },
+  {
+   "date": "2026-05-29",
+   "restingHR": 56.0,
+   "hrv": 49.1,
+   "hrvType": "rmssd",
+   "sleepMinutes": 364,
+   "sleepScore": 77,
+   "steps": 8771,
+   "activeCalories": 368,
+   "azm": 56,
+   "spo2": 97.4,
+   "respiratoryRate": 12.2,
+   "vo2max": 47.8
+  },
+  {
+   "date": "2026-05-30",
+   "restingHR": 57.9,
+   "hrv": 53.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 462,
+   "sleepScore": 97,
+   "steps": 10544,
+   "activeCalories": 442,
+   "azm": 43,
+   "spo2": 96.2,
+   "respiratoryRate": 12.3,
+   "vo2max": 48.8
+  },
+  {
+   "date": "2026-05-31",
+   "restingHR": 54.6,
+   "hrv": 47.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 452,
+   "sleepScore": 95,
+   "steps": 5191,
+   "activeCalories": 218,
+   "azm": 47,
+   "spo2": 95.7,
+   "respiratoryRate": 12.5,
+   "vo2max": 47.6
+  },
+  {
+   "date": "2026-06-01",
+   "restingHR": 56.7,
+   "hrv": 52.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 457,
+   "sleepScore": 97,
+   "steps": 4648,
+   "activeCalories": 195,
+   "azm": 73,
+   "spo2": 97.0,
+   "respiratoryRate": 12.4,
+   "vo2max": 48.1,
+   "weightKg": 76.16,
+   "bodyFatPct": 17.6
+  },
+  {
+   "date": "2026-06-02",
+   "restingHR": 55.4,
+   "hrv": 52.0,
+   "hrvType": "rmssd",
+   "sleepMinutes": 403,
+   "sleepScore": 82,
+   "steps": 9962,
+   "activeCalories": 418,
+   "azm": 42,
+   "spo2": 94.9,
+   "respiratoryRate": 13.6,
+   "vo2max": 48.1
+  },
+  {
+   "date": "2026-06-03",
+   "restingHR": 57.1,
+   "hrv": 57.1,
+   "hrvType": "rmssd",
+   "sleepMinutes": 450,
+   "sleepScore": 91,
+   "steps": 9717,
+   "activeCalories": 408,
+   "azm": 35,
+   "spo2": 96.6,
+   "respiratoryRate": 10.6,
+   "vo2max": 48.3
+  },
+  {
+   "date": "2026-06-04",
+   "restingHR": 57.0,
+   "hrv": 50.4,
+   "hrvType": "rmssd",
+   "sleepMinutes": 516,
+   "sleepScore": 95,
+   "steps": 11942,
+   "activeCalories": 501,
+   "azm": 67,
+   "spo2": 95.6,
+   "respiratoryRate": 11.8,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-06-05",
+   "restingHR": 57.1,
+   "hrv": 49.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 395,
+   "sleepScore": 76,
+   "steps": 15295,
+   "activeCalories": 642,
+   "azm": 68,
+   "spo2": 96.5,
+   "respiratoryRate": 11.9,
+   "vo2max": 48.1
+  },
+  {
+   "date": "2026-06-06",
+   "restingHR": 60.0,
+   "hrv": 47.1,
+   "hrvType": "rmssd",
+   "sleepMinutes": 436,
+   "sleepScore": 83,
+   "steps": 11928,
+   "activeCalories": 500,
+   "azm": 48,
+   "spo2": 95.7,
+   "respiratoryRate": 14.1,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-06-07",
+   "restingHR": 60.4,
+   "hrv": 42.6,
+   "hrvType": "rmssd",
+   "sleepMinutes": 408,
+   "sleepScore": 89,
+   "steps": 9445,
+   "activeCalories": 396,
+   "azm": 19,
+   "spo2": 97.3,
+   "respiratoryRate": 12.7,
+   "vo2max": 47.8
+  },
+  {
+   "date": "2026-06-08",
+   "restingHR": 61.7,
+   "hrv": 46.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 443,
+   "sleepScore": 91,
+   "steps": 6130,
+   "activeCalories": 257,
+   "azm": 74,
+   "spo2": 95.7,
+   "respiratoryRate": 12.0,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-06-09",
+   "restingHR": 61.1,
+   "hrv": 45.6,
+   "hrvType": "rmssd",
+   "sleepMinutes": 524,
+   "sleepScore": 97,
+   "steps": 11275,
+   "activeCalories": 473,
+   "azm": 50,
+   "spo2": 96.1,
+   "respiratoryRate": 12.2,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-06-10",
+   "restingHR": 63.0,
+   "hrv": 43.0,
+   "hrvType": "rmssd",
+   "sleepMinutes": 516,
+   "sleepScore": 97,
+   "steps": 7582,
+   "activeCalories": 318,
+   "azm": 32,
+   "spo2": 96.5,
+   "respiratoryRate": 12.1,
+   "vo2max": 48.2,
+   "weightKg": 75.92,
+   "bodyFatPct": 17.4
+  },
+  {
+   "date": "2026-06-11",
+   "restingHR": 65.9,
+   "hrv": 40.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 389,
+   "sleepScore": 91,
+   "steps": 8225,
+   "activeCalories": 345,
+   "azm": 38,
+   "spo2": 96.6,
+   "respiratoryRate": 12.4,
+   "vo2max": 48.5
+  },
+  {
+   "date": "2026-06-12",
+   "restingHR": 62.7,
+   "hrv": 39.8,
+   "hrvType": "rmssd",
+   "sleepMinutes": 429,
+   "sleepScore": 92,
+   "steps": 10336,
+   "activeCalories": 434,
+   "azm": 26,
+   "spo2": 94.6,
+   "respiratoryRate": 11.2,
+   "vo2max": 48.7
+  },
+  {
+   "date": "2026-06-13",
+   "restingHR": 67.2,
+   "hrv": 43.7,
+   "hrvType": "rmssd",
+   "sleepMinutes": 432,
+   "sleepScore": 86,
+   "steps": 12686,
+   "activeCalories": 532,
+   "azm": 31,
+   "spo2": 95.3,
+   "respiratoryRate": 11.9,
+   "vo2max": 47.9
+  },
+  {
+   "date": "2026-06-14",
+   "restingHR": 71.2,
+   "hrv": 47.9,
+   "hrvType": "rmssd",
+   "sleepMinutes": 368,
+   "sleepScore": 72,
+   "steps": 9627,
+   "activeCalories": 404,
+   "azm": 68,
+   "spo2": 96.0,
+   "respiratoryRate": 12.0,
+   "vo2max": 48.0
+  },
+  {
+   "date": "2026-06-15",
+   "restingHR": 66.5,
+   "hrv": 38.0,
+   "hrvType": "rmssd",
+   "sleepMinutes": 403,
+   "sleepScore": 85,
+   "steps": 7058,
+   "activeCalories": 296,
+   "azm": 43,
+   "spo2": 97.2,
+   "respiratoryRate": 13.2,
+   "vo2max": 47.8
+  },
+  {
+   "date": "2026-06-16",
+   "restingHR": 69.1,
+   "hrv": 39.6,
+   "hrvType": "rmssd",
+   "sleepMinutes": 466,
+   "sleepScore": 93,
+   "steps": 9234,
+   "activeCalories": 387,
+   "azm": 75,
+   "spo2": 96.5,
+   "respiratoryRate": 12.4,
+   "vo2max": 48.7
+  },
+  {
+   "date": "2026-06-17",
+   "restingHR": 68.7,
+   "hrv": 40.1,
+   "hrvType": "rmssd",
+   "sleepMinutes": 436,
+   "sleepScore": 90,
+   "steps": 9647,
+   "activeCalories": 405,
+   "azm": 38,
+   "spo2": 95.2,
+   "respiratoryRate": 12.8,
+   "vo2max": 48.5
+  },
+  {
+   "date": "2026-06-18",
+   "restingHR": 69.9,
+   "hrv": 42.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 468,
+   "sleepScore": 89,
+   "steps": 11960,
+   "activeCalories": 502,
+   "azm": 32,
+   "spo2": 95.9,
+   "respiratoryRate": 13.3,
+   "vo2max": 47.5
+  },
+  {
+   "date": "2026-06-19",
+   "restingHR": 70.4,
+   "hrv": 43.1,
+   "hrvType": "rmssd",
+   "sleepMinutes": 468,
+   "sleepScore": 89,
+   "steps": 6926,
+   "activeCalories": 290,
+   "azm": 7,
+   "spo2": 96.3,
+   "respiratoryRate": 12.2,
+   "vo2max": 48.4,
+   "weightKg": 75.81,
+   "bodyFatPct": 17.3
+  },
+  {
+   "date": "2026-06-20",
+   "restingHR": 71.4,
+   "hrv": 42.5,
+   "hrvType": "rmssd",
+   "sleepMinutes": 410,
+   "sleepScore": 91,
+   "steps": 5979,
+   "activeCalories": 251,
+   "azm": 46,
+   "spo2": 95.7,
+   "respiratoryRate": 12.0,
+   "vo2max": 48.3
+  },
+  {
+   "date": "2026-06-21",
+   "restingHR": 69.2,
+   "hrv": 44.9,
+   "hrvType": "rmssd",
+   "sleepMinutes": 477,
+   "sleepScore": 92,
+   "steps": 13639,
+   "activeCalories": 572,
+   "azm": 3,
+   "spo2": 96.1,
+   "respiratoryRate": 12.7,
+   "vo2max": 47.4
+  },
+  {
+   "date": "2026-06-22",
+   "restingHR": 71.1,
+   "hrv": 36.7,
+   "hrvType": "rmssd",
+   "sleepMinutes": 456,
+   "sleepScore": 97,
+   "steps": 5816,
+   "activeCalories": 244,
+   "azm": 0,
+   "spo2": 97.3,
+   "respiratoryRate": 12.1,
+   "vo2max": 48.6
+  },
+  {
+   "date": "2026-06-23",
+   "restingHR": 67.4,
+   "hrv": 38.7,
+   "hrvType": "rmssd",
+   "sleepMinutes": 456,
+   "sleepScore": 97,
+   "steps": 7756,
+   "activeCalories": 325,
+   "azm": 11,
+   "spo2": 97.2,
+   "respiratoryRate": 12.5,
+   "vo2max": 47.9
+  },
+  {
+   "date": "2026-06-24",
+   "restingHR": 67.5,
+   "hrv": 46.0,
+   "hrvType": "rmssd",
+   "sleepMinutes": 388,
+   "sleepScore": 75,
+   "steps": 6130,
+   "activeCalories": 257,
+   "azm": 7,
+   "spo2": 96.8,
+   "respiratoryRate": 12.1,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-06-25",
+   "restingHR": 66.6,
+   "hrv": 43.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 407,
+   "sleepScore": 78,
+   "steps": 6427,
+   "activeCalories": 269,
+   "azm": 68,
+   "spo2": 97.3,
+   "respiratoryRate": 12.5,
+   "vo2max": 48.2
+  },
+  {
+   "date": "2026-06-26",
+   "restingHR": 68.7,
+   "hrv": 36.9,
+   "hrvType": "rmssd",
+   "sleepMinutes": 454,
+   "sleepScore": 96,
+   "steps": 13100,
+   "activeCalories": 550,
+   "azm": 23,
+   "spo2": 96.2,
+   "respiratoryRate": 11.6,
+   "vo2max": 47.9
+  },
+  {
+   "date": "2026-06-27",
+   "restingHR": 62.1,
+   "hrv": 37.8,
+   "hrvType": "rmssd",
+   "sleepMinutes": 460,
+   "sleepScore": 97,
+   "steps": 7546,
+   "activeCalories": 316,
+   "azm": 56,
+   "spo2": 95.9,
+   "respiratoryRate": 12.4,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-06-28",
+   "restingHR": 60.8,
+   "hrv": 46.0,
+   "hrvType": "rmssd",
+   "sleepMinutes": 462,
+   "sleepScore": 94,
+   "steps": 6703,
+   "activeCalories": 281,
+   "azm": 52,
+   "spo2": 96.9,
+   "respiratoryRate": 12.0,
+   "vo2max": 47.6,
+   "weightKg": 75.65,
+   "bodyFatPct": 17.1
+  },
+  {
+   "date": "2026-06-29",
+   "restingHR": 61.7,
+   "hrv": 48.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 471,
+   "sleepScore": 91,
+   "steps": 5392,
+   "activeCalories": 226,
+   "azm": 13,
+   "spo2": 96.1,
+   "respiratoryRate": 12.4,
+   "vo2max": 48.5
+  },
+  {
+   "date": "2026-06-30",
+   "restingHR": 61.2,
+   "hrv": 40.7,
+   "hrvType": "rmssd",
+   "sleepMinutes": 427,
+   "sleepScore": 87,
+   "steps": 9955,
+   "activeCalories": 418,
+   "azm": 59,
+   "spo2": 96.4,
+   "respiratoryRate": 13.2,
+   "vo2max": 47.9
+  },
+  {
+   "date": "2026-07-01",
+   "restingHR": 60.1,
+   "hrv": 51.5,
+   "hrvType": "rmssd",
+   "sleepMinutes": 506,
+   "sleepScore": 97,
+   "steps": 8084,
+   "activeCalories": 339,
+   "azm": 70,
+   "spo2": 96.1,
+   "respiratoryRate": 12.6,
+   "vo2max": 48.8
+  },
+  {
+   "date": "2026-07-02",
+   "restingHR": 57.3,
+   "hrv": 50.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 410,
+   "sleepScore": 84,
+   "steps": 11491,
+   "activeCalories": 482,
+   "azm": 26,
+   "spo2": 96.6,
+   "respiratoryRate": 12.3,
+   "vo2max": 47.9
+  },
+  {
+   "date": "2026-07-03",
+   "restingHR": 59.3,
+   "hrv": 58.6,
+   "hrvType": "rmssd",
+   "sleepMinutes": 427,
+   "sleepScore": 86,
+   "steps": 10626,
+   "activeCalories": 446,
+   "azm": 61,
+   "spo2": 96.7,
+   "respiratoryRate": 11.3,
+   "vo2max": 47.9
+  },
+  {
+   "date": "2026-07-04",
+   "restingHR": 57.9,
+   "hrv": 52.5,
+   "hrvType": "rmssd",
+   "sleepMinutes": 391,
+   "sleepScore": 74,
+   "steps": 8837,
+   "activeCalories": 371,
+   "azm": 20,
+   "spo2": 96.5,
+   "respiratoryRate": 11.5,
+   "vo2max": 48.5
+  },
+  {
+   "date": "2026-07-05",
+   "restingHR": 57.8,
+   "hrv": 48.7,
+   "hrvType": "rmssd",
+   "sleepMinutes": 451,
+   "sleepScore": 92,
+   "steps": 8363,
+   "activeCalories": 351,
+   "azm": 9,
+   "spo2": 97.0,
+   "respiratoryRate": 12.0,
+   "vo2max": 48.2
+  },
+  {
+   "date": "2026-07-06",
+   "restingHR": 51.8,
+   "hrv": 47.4,
+   "hrvType": "rmssd",
+   "sleepMinutes": 449,
+   "sleepScore": 86,
+   "steps": 6260,
+   "activeCalories": 262,
+   "azm": 0,
+   "spo2": 95.6,
+   "respiratoryRate": 12.6,
+   "vo2max": 47.7
+  },
+  {
+   "date": "2026-07-07",
+   "restingHR": 54.2,
+   "hrv": 44.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 332,
+   "sleepScore": 69,
+   "steps": 6766,
+   "activeCalories": 284,
+   "azm": 43,
+   "spo2": 96.5,
+   "respiratoryRate": 11.6,
+   "vo2max": 48.3,
+   "weightKg": 75.55,
+   "bodyFatPct": 17.0
+  },
+  {
+   "date": "2026-07-08",
+   "restingHR": 53.2,
+   "hrv": 42.7,
+   "hrvType": "rmssd",
+   "sleepMinutes": 502,
+   "sleepScore": 97,
+   "steps": 9789,
+   "activeCalories": 411,
+   "azm": 44,
+   "spo2": 96.4,
+   "respiratoryRate": 11.4,
+   "vo2max": 47.7
+  },
+  {
+   "date": "2026-07-09",
+   "restingHR": 53.5,
+   "hrv": 44.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 357,
+   "sleepScore": 82,
+   "steps": 7877,
+   "activeCalories": 330,
+   "azm": 25,
+   "spo2": 98.0,
+   "respiratoryRate": 12.5,
+   "vo2max": 47.7
+  },
+  {
+   "date": "2026-07-10",
+   "restingHR": 55.0,
+   "hrv": 55.5,
+   "hrvType": "rmssd",
+   "sleepMinutes": 301,
+   "sleepScore": 58,
+   "steps": 9091,
+   "activeCalories": 381,
+   "azm": 14,
+   "spo2": 96.0,
+   "respiratoryRate": 12.4,
+   "vo2max": 47.8
+  },
+  {
+   "date": "2026-07-11",
+   "restingHR": 59.5,
+   "hrv": 56.4,
+   "hrvType": "rmssd",
+   "sleepMinutes": 518,
+   "sleepScore": 97,
+   "steps": 8309,
+   "activeCalories": 348,
+   "azm": 53,
+   "spo2": 97.1,
+   "respiratoryRate": 11.9,
+   "vo2max": 48.1
+  },
+  {
+   "date": "2026-07-12",
+   "restingHR": 59.8,
+   "hrv": 56.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 416,
+   "sleepScore": 80,
+   "steps": 13725,
+   "activeCalories": 576,
+   "azm": 50,
+   "spo2": 95.6,
+   "respiratoryRate": 12.3,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-07-13",
+   "restingHR": 56.8,
+   "hrv": 52.6,
+   "hrvType": "rmssd",
+   "sleepMinutes": 400,
+   "sleepScore": 83,
+   "steps": 13983,
+   "activeCalories": 587,
+   "azm": 53,
+   "spo2": 95.6,
+   "respiratoryRate": 11.4,
+   "vo2max": 47.5
+  },
+  {
+   "date": "2026-07-14",
+   "restingHR": 55.1,
+   "hrv": 50.3,
+   "hrvType": "rmssd",
+   "sleepMinutes": 517,
+   "sleepScore": 97,
+   "steps": 7650,
+   "activeCalories": 321,
+   "azm": 36,
+   "spo2": 95.4,
+   "respiratoryRate": 13.1,
+   "vo2max": 47.9
+  },
+  {
+   "date": "2026-07-15",
+   "restingHR": 55.1,
+   "hrv": 51.2,
+   "hrvType": "rmssd",
+   "sleepMinutes": 434,
+   "sleepScore": 81,
+   "steps": 13416,
+   "activeCalories": 563,
+   "azm": 12,
+   "spo2": 96.7,
+   "respiratoryRate": 11.1,
+   "vo2max": 48.4
+  },
+  {
+   "date": "2026-07-16",
+   "restingHR": 61.4,
+   "hrv": 48.1,
+   "hrvType": "rmssd",
+   "sleepMinutes": 420,
+   "sleepScore": 83,
+   "steps": 10438,
+   "activeCalories": 438,
+   "azm": 67,
+   "spo2": 94.7,
+   "respiratoryRate": 11.8,
+   "vo2max": 47.6,
+   "weightKg": 75.4,
+   "bodyFatPct": 16.9
+  },
+  {
+   "date": "2026-07-17",
+   "restingHR": 61.9,
+   "hrv": 41.9,
+   "hrvType": "rmssd",
+   "sleepMinutes": 471,
+   "sleepScore": 93,
+   "steps": 11760,
+   "activeCalories": 493,
+   "azm": 21,
+   "spo2": 95.0,
+   "respiratoryRate": 13.4,
+   "vo2max": 48.4
+  }
+ ],
+ "nights": [
+  {
+   "date": "2026-05-19",
+   "start": "2026-05-18T23:18:00",
+   "end": "2026-05-19T06:56:00",
+   "minutesAsleep": 429,
+   "timeInBed": 458,
+   "efficiency": 93,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 81
+    },
+    {
+     "level": "light",
+     "minutes": 262
+    },
+    {
+     "level": "rem",
+     "minutes": 86
+    },
+    {
+     "level": "wake",
+     "minutes": 29
+    }
+   ],
+   "score": 88,
+   "restingHR": 61.7
+  },
+  {
+   "date": "2026-05-20",
+   "start": "2026-05-19T23:18:00",
+   "end": "2026-05-20T07:32:00",
+   "minutesAsleep": 458,
+   "timeInBed": 494,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 76
+    },
+    {
+     "level": "light",
+     "minutes": 282
+    },
+    {
+     "level": "rem",
+     "minutes": 100
+    },
+    {
+     "level": "wake",
+     "minutes": 36
+    }
+   ],
+   "score": 97,
+   "restingHR": 59.0
+  },
+  {
+   "date": "2026-05-21",
+   "start": "2026-05-20T23:28:00",
+   "end": "2026-05-21T07:08:00",
+   "minutesAsleep": 433,
+   "timeInBed": 460,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 87
+    },
+    {
+     "level": "light",
+     "minutes": 259
+    },
+    {
+     "level": "rem",
+     "minutes": 87
+    },
+    {
+     "level": "wake",
+     "minutes": 27
+    }
+   ],
+   "score": 87,
+   "restingHR": 61.2
+  },
+  {
+   "date": "2026-05-22",
+   "start": "2026-05-21T23:49:00",
+   "end": "2026-05-22T06:11:00",
+   "minutesAsleep": 363,
+   "timeInBed": 382,
+   "efficiency": 95,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 71
+    },
+    {
+     "level": "light",
+     "minutes": 217
+    },
+    {
+     "level": "rem",
+     "minutes": 75
+    },
+    {
+     "level": "wake",
+     "minutes": 19
+    }
+   ],
+   "score": 80,
+   "restingHR": 61.3
+  },
+  {
+   "date": "2026-05-23",
+   "start": "2026-05-22T23:25:00",
+   "end": "2026-05-23T05:41:00",
+   "minutesAsleep": 336,
+   "timeInBed": 376,
+   "efficiency": 89,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 59
+    },
+    {
+     "level": "light",
+     "minutes": 207
+    },
+    {
+     "level": "rem",
+     "minutes": 70
+    },
+    {
+     "level": "wake",
+     "minutes": 40
+    }
+   ],
+   "score": 65,
+   "restingHR": 56.8
+  },
+  {
+   "date": "2026-05-24",
+   "start": "2026-05-23T23:30:00",
+   "end": "2026-05-24T06:57:00",
+   "minutesAsleep": 409,
+   "timeInBed": 447,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 70
+    },
+    {
+     "level": "light",
+     "minutes": 237
+    },
+    {
+     "level": "rem",
+     "minutes": 102
+    },
+    {
+     "level": "wake",
+     "minutes": 38
+    }
+   ],
+   "score": 89,
+   "restingHR": 59.1
+  },
+  {
+   "date": "2026-05-25",
+   "start": "2026-05-24T23:38:00",
+   "end": "2026-05-25T07:44:00",
+   "minutesAsleep": 455,
+   "timeInBed": 486,
+   "efficiency": 93,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 99
+    },
+    {
+     "level": "light",
+     "minutes": 246
+    },
+    {
+     "level": "rem",
+     "minutes": 110
+    },
+    {
+     "level": "wake",
+     "minutes": 31
+    }
+   ],
+   "score": 87,
+   "restingHR": 56.5
+  },
+  {
+   "date": "2026-05-26",
+   "start": "2026-05-25T23:21:00",
+   "end": "2026-05-26T07:14:00",
+   "minutesAsleep": 426,
+   "timeInBed": 473,
+   "efficiency": 90,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 87
+    },
+    {
+     "level": "light",
+     "minutes": 243
+    },
+    {
+     "level": "rem",
+     "minutes": 96
+    },
+    {
+     "level": "wake",
+     "minutes": 47
+    }
+   ],
+   "score": 86,
+   "restingHR": 54.5
+  },
+  {
+   "date": "2026-05-27",
+   "start": "2026-05-26T23:43:00",
+   "end": "2026-05-27T08:02:00",
+   "minutesAsleep": 464,
+   "timeInBed": 499,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 87
+    },
+    {
+     "level": "light",
+     "minutes": 282
+    },
+    {
+     "level": "rem",
+     "minutes": 95
+    },
+    {
+     "level": "wake",
+     "minutes": 35
+    }
+   ],
+   "score": 97,
+   "restingHR": 57.4
+  },
+  {
+   "date": "2026-05-28",
+   "start": "2026-05-27T23:40:00",
+   "end": "2026-05-28T07:12:00",
+   "minutesAsleep": 427,
+   "timeInBed": 452,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 75
+    },
+    {
+     "level": "light",
+     "minutes": 248
+    },
+    {
+     "level": "rem",
+     "minutes": 104
+    },
+    {
+     "level": "wake",
+     "minutes": 25
+    }
+   ],
+   "score": 77,
+   "restingHR": 54.7
+  },
+  {
+   "date": "2026-05-29",
+   "start": "2026-05-28T23:12:00",
+   "end": "2026-05-29T05:46:00",
+   "minutesAsleep": 364,
+   "timeInBed": 394,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 63
+    },
+    {
+     "level": "light",
+     "minutes": 223
+    },
+    {
+     "level": "rem",
+     "minutes": 78
+    },
+    {
+     "level": "wake",
+     "minutes": 30
+    }
+   ],
+   "score": 77,
+   "restingHR": 56.0
+  },
+  {
+   "date": "2026-05-30",
+   "start": "2026-05-29T23:18:00",
+   "end": "2026-05-30T07:49:00",
+   "minutesAsleep": 462,
+   "timeInBed": 511,
+   "efficiency": 90,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 77
+    },
+    {
+     "level": "light",
+     "minutes": 271
+    },
+    {
+     "level": "rem",
+     "minutes": 114
+    },
+    {
+     "level": "wake",
+     "minutes": 49
+    }
+   ],
+   "score": 97,
+   "restingHR": 57.9
+  },
+  {
+   "date": "2026-05-31",
+   "start": "2026-05-30T23:48:00",
+   "end": "2026-05-31T07:41:00",
+   "minutesAsleep": 452,
+   "timeInBed": 473,
+   "efficiency": 95,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 73
+    },
+    {
+     "level": "light",
+     "minutes": 273
+    },
+    {
+     "level": "rem",
+     "minutes": 106
+    },
+    {
+     "level": "wake",
+     "minutes": 21
+    }
+   ],
+   "score": 95,
+   "restingHR": 54.6
+  },
+  {
+   "date": "2026-06-01",
+   "start": "2026-05-31T23:39:00",
+   "end": "2026-06-01T07:31:00",
+   "minutesAsleep": 457,
+   "timeInBed": 472,
+   "efficiency": 96,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 99
+    },
+    {
+     "level": "light",
+     "minutes": 246
+    },
+    {
+     "level": "rem",
+     "minutes": 112
+    },
+    {
+     "level": "wake",
+     "minutes": 15
+    }
+   ],
+   "score": 97,
+   "restingHR": 56.7
+  },
+  {
+   "date": "2026-06-02",
+   "start": "2026-06-01T23:34:00",
+   "end": "2026-06-02T06:50:00",
+   "minutesAsleep": 403,
+   "timeInBed": 436,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 74
+    },
+    {
+     "level": "light",
+     "minutes": 230
+    },
+    {
+     "level": "rem",
+     "minutes": 99
+    },
+    {
+     "level": "wake",
+     "minutes": 33
+    }
+   ],
+   "score": 82,
+   "restingHR": 55.4
+  },
+  {
+   "date": "2026-06-03",
+   "start": "2026-06-02T23:38:00",
+   "end": "2026-06-03T07:33:00",
+   "minutesAsleep": 450,
+   "timeInBed": 475,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 73
+    },
+    {
+     "level": "light",
+     "minutes": 276
+    },
+    {
+     "level": "rem",
+     "minutes": 101
+    },
+    {
+     "level": "wake",
+     "minutes": 25
+    }
+   ],
+   "score": 91,
+   "restingHR": 57.1
+  },
+  {
+   "date": "2026-06-04",
+   "start": "2026-06-03T23:47:00",
+   "end": "2026-06-04T09:11:00",
+   "minutesAsleep": 516,
+   "timeInBed": 564,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 92
+    },
+    {
+     "level": "light",
+     "minutes": 315
+    },
+    {
+     "level": "rem",
+     "minutes": 109
+    },
+    {
+     "level": "wake",
+     "minutes": 48
+    }
+   ],
+   "score": 95,
+   "restingHR": 57.0
+  },
+  {
+   "date": "2026-06-05",
+   "start": "2026-06-04T23:39:00",
+   "end": "2026-06-05T06:42:00",
+   "minutesAsleep": 395,
+   "timeInBed": 423,
+   "efficiency": 93,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 75
+    },
+    {
+     "level": "light",
+     "minutes": 239
+    },
+    {
+     "level": "rem",
+     "minutes": 81
+    },
+    {
+     "level": "wake",
+     "minutes": 28
+    }
+   ],
+   "score": 76,
+   "restingHR": 57.1
+  },
+  {
+   "date": "2026-06-06",
+   "start": "2026-06-05T23:47:00",
+   "end": "2026-06-06T07:53:00",
+   "minutesAsleep": 436,
+   "timeInBed": 486,
+   "efficiency": 89,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 77
+    },
+    {
+     "level": "light",
+     "minutes": 258
+    },
+    {
+     "level": "rem",
+     "minutes": 101
+    },
+    {
+     "level": "wake",
+     "minutes": 50
+    }
+   ],
+   "score": 83,
+   "restingHR": 60.0
+  },
+  {
+   "date": "2026-06-07",
+   "start": "2026-06-06T23:21:00",
+   "end": "2026-06-07T06:27:00",
+   "minutesAsleep": 408,
+   "timeInBed": 426,
+   "efficiency": 95,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 67
+    },
+    {
+     "level": "light",
+     "minutes": 251
+    },
+    {
+     "level": "rem",
+     "minutes": 90
+    },
+    {
+     "level": "wake",
+     "minutes": 18
+    }
+   ],
+   "score": 89,
+   "restingHR": 60.4
+  },
+  {
+   "date": "2026-06-08",
+   "start": "2026-06-07T23:49:00",
+   "end": "2026-06-08T07:36:00",
+   "minutesAsleep": 443,
+   "timeInBed": 467,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 85
+    },
+    {
+     "level": "light",
+     "minutes": 251
+    },
+    {
+     "level": "rem",
+     "minutes": 107
+    },
+    {
+     "level": "wake",
+     "minutes": 24
+    }
+   ],
+   "score": 91,
+   "restingHR": 61.7
+  },
+  {
+   "date": "2026-06-09",
+   "start": "2026-06-08T23:54:00",
+   "end": "2026-06-09T09:28:00",
+   "minutesAsleep": 524,
+   "timeInBed": 574,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 111
+    },
+    {
+     "level": "light",
+     "minutes": 298
+    },
+    {
+     "level": "rem",
+     "minutes": 115
+    },
+    {
+     "level": "wake",
+     "minutes": 50
+    }
+   ],
+   "score": 97,
+   "restingHR": 61.1
+  },
+  {
+   "date": "2026-06-10",
+   "start": "2026-06-09T23:47:00",
+   "end": "2026-06-10T08:53:00",
+   "minutesAsleep": 516,
+   "timeInBed": 546,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 90
+    },
+    {
+     "level": "light",
+     "minutes": 303
+    },
+    {
+     "level": "rem",
+     "minutes": 123
+    },
+    {
+     "level": "wake",
+     "minutes": 30
+    }
+   ],
+   "score": 97,
+   "restingHR": 63.0
+  },
+  {
+   "date": "2026-06-11",
+   "start": "2026-06-10T23:09:00",
+   "end": "2026-06-11T06:10:00",
+   "minutesAsleep": 389,
+   "timeInBed": 421,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 70
+    },
+    {
+     "level": "light",
+     "minutes": 232
+    },
+    {
+     "level": "rem",
+     "minutes": 87
+    },
+    {
+     "level": "wake",
+     "minutes": 32
+    }
+   ],
+   "score": 91,
+   "restingHR": 65.9
+  },
+  {
+   "date": "2026-06-12",
+   "start": "2026-06-11T23:27:00",
+   "end": "2026-06-12T07:11:00",
+   "minutesAsleep": 429,
+   "timeInBed": 464,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 79
+    },
+    {
+     "level": "light",
+     "minutes": 244
+    },
+    {
+     "level": "rem",
+     "minutes": 106
+    },
+    {
+     "level": "wake",
+     "minutes": 35
+    }
+   ],
+   "score": 92,
+   "restingHR": 62.7
+  },
+  {
+   "date": "2026-06-13",
+   "start": "2026-06-12T23:09:00",
+   "end": "2026-06-13T06:57:00",
+   "minutesAsleep": 432,
+   "timeInBed": 468,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 85
+    },
+    {
+     "level": "light",
+     "minutes": 247
+    },
+    {
+     "level": "rem",
+     "minutes": 100
+    },
+    {
+     "level": "wake",
+     "minutes": 36
+    }
+   ],
+   "score": 86,
+   "restingHR": 67.2
+  },
+  {
+   "date": "2026-06-14",
+   "start": "2026-06-13T23:52:00",
+   "end": "2026-06-14T06:26:00",
+   "minutesAsleep": 368,
+   "timeInBed": 394,
+   "efficiency": 93,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 72
+    },
+    {
+     "level": "light",
+     "minutes": 217
+    },
+    {
+     "level": "rem",
+     "minutes": 79
+    },
+    {
+     "level": "wake",
+     "minutes": 26
+    }
+   ],
+   "score": 72,
+   "restingHR": 71.2
+  },
+  {
+   "date": "2026-06-15",
+   "start": "2026-06-14T23:15:00",
+   "end": "2026-06-15T06:18:00",
+   "minutesAsleep": 403,
+   "timeInBed": 423,
+   "efficiency": 95,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 71
+    },
+    {
+     "level": "light",
+     "minutes": 239
+    },
+    {
+     "level": "rem",
+     "minutes": 93
+    },
+    {
+     "level": "wake",
+     "minutes": 20
+    }
+   ],
+   "score": 85,
+   "restingHR": 66.5
+  },
+  {
+   "date": "2026-06-16",
+   "start": "2026-06-15T23:54:00",
+   "end": "2026-06-16T07:59:00",
+   "minutesAsleep": 466,
+   "timeInBed": 485,
+   "efficiency": 96,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 87
+    },
+    {
+     "level": "light",
+     "minutes": 266
+    },
+    {
+     "level": "rem",
+     "minutes": 113
+    },
+    {
+     "level": "wake",
+     "minutes": 19
+    }
+   ],
+   "score": 93,
+   "restingHR": 69.1
+  },
+  {
+   "date": "2026-06-17",
+   "start": "2026-06-16T23:16:00",
+   "end": "2026-06-17T07:20:00",
+   "minutesAsleep": 436,
+   "timeInBed": 484,
+   "efficiency": 90,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 81
+    },
+    {
+     "level": "light",
+     "minutes": 256
+    },
+    {
+     "level": "rem",
+     "minutes": 99
+    },
+    {
+     "level": "wake",
+     "minutes": 48
+    }
+   ],
+   "score": 90,
+   "restingHR": 68.7
+  },
+  {
+   "date": "2026-06-18",
+   "start": "2026-06-17T23:37:00",
+   "end": "2026-06-18T08:07:00",
+   "minutesAsleep": 468,
+   "timeInBed": 510,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 98
+    },
+    {
+     "level": "light",
+     "minutes": 264
+    },
+    {
+     "level": "rem",
+     "minutes": 106
+    },
+    {
+     "level": "wake",
+     "minutes": 42
+    }
+   ],
+   "score": 89,
+   "restingHR": 69.9
+  },
+  {
+   "date": "2026-06-19",
+   "start": "2026-06-18T23:22:00",
+   "end": "2026-06-19T07:46:00",
+   "minutesAsleep": 468,
+   "timeInBed": 504,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 83
+    },
+    {
+     "level": "light",
+     "minutes": 279
+    },
+    {
+     "level": "rem",
+     "minutes": 106
+    },
+    {
+     "level": "wake",
+     "minutes": 36
+    }
+   ],
+   "score": 89,
+   "restingHR": 70.4
+  },
+  {
+   "date": "2026-06-20",
+   "start": "2026-06-19T23:54:00",
+   "end": "2026-06-20T07:00:00",
+   "minutesAsleep": 410,
+   "timeInBed": 426,
+   "efficiency": 96,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 86
+    },
+    {
+     "level": "light",
+     "minutes": 227
+    },
+    {
+     "level": "rem",
+     "minutes": 97
+    },
+    {
+     "level": "wake",
+     "minutes": 16
+    }
+   ],
+   "score": 91,
+   "restingHR": 71.4
+  },
+  {
+   "date": "2026-06-21",
+   "start": "2026-06-20T23:36:00",
+   "end": "2026-06-21T08:02:00",
+   "minutesAsleep": 477,
+   "timeInBed": 506,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 84
+    },
+    {
+     "level": "light",
+     "minutes": 287
+    },
+    {
+     "level": "rem",
+     "minutes": 106
+    },
+    {
+     "level": "wake",
+     "minutes": 29
+    }
+   ],
+   "score": 92,
+   "restingHR": 69.2
+  },
+  {
+   "date": "2026-06-22",
+   "start": "2026-06-21T23:47:00",
+   "end": "2026-06-22T07:39:00",
+   "minutesAsleep": 456,
+   "timeInBed": 472,
+   "efficiency": 96,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 75
+    },
+    {
+     "level": "light",
+     "minutes": 281
+    },
+    {
+     "level": "rem",
+     "minutes": 100
+    },
+    {
+     "level": "wake",
+     "minutes": 16
+    }
+   ],
+   "score": 97,
+   "restingHR": 71.1
+  },
+  {
+   "date": "2026-06-23",
+   "start": "2026-06-22T23:10:00",
+   "end": "2026-06-23T07:31:00",
+   "minutesAsleep": 456,
+   "timeInBed": 501,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 73
+    },
+    {
+     "level": "light",
+     "minutes": 280
+    },
+    {
+     "level": "rem",
+     "minutes": 103
+    },
+    {
+     "level": "wake",
+     "minutes": 45
+    }
+   ],
+   "score": 97,
+   "restingHR": 67.4
+  },
+  {
+   "date": "2026-06-24",
+   "start": "2026-06-23T23:13:00",
+   "end": "2026-06-24T06:26:00",
+   "minutesAsleep": 388,
+   "timeInBed": 433,
+   "efficiency": 89,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 77
+    },
+    {
+     "level": "light",
+     "minutes": 223
+    },
+    {
+     "level": "rem",
+     "minutes": 88
+    },
+    {
+     "level": "wake",
+     "minutes": 45
+    }
+   ],
+   "score": 75,
+   "restingHR": 67.5
+  },
+  {
+   "date": "2026-06-25",
+   "start": "2026-06-24T23:06:00",
+   "end": "2026-06-25T06:27:00",
+   "minutesAsleep": 407,
+   "timeInBed": 441,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 79
+    },
+    {
+     "level": "light",
+     "minutes": 229
+    },
+    {
+     "level": "rem",
+     "minutes": 99
+    },
+    {
+     "level": "wake",
+     "minutes": 34
+    }
+   ],
+   "score": 78,
+   "restingHR": 66.6
+  },
+  {
+   "date": "2026-06-26",
+   "start": "2026-06-25T23:55:00",
+   "end": "2026-06-26T07:46:00",
+   "minutesAsleep": 454,
+   "timeInBed": 471,
+   "efficiency": 96,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 82
+    },
+    {
+     "level": "light",
+     "minutes": 272
+    },
+    {
+     "level": "rem",
+     "minutes": 100
+    },
+    {
+     "level": "wake",
+     "minutes": 17
+    }
+   ],
+   "score": 96,
+   "restingHR": 68.7
+  },
+  {
+   "date": "2026-06-27",
+   "start": "2026-06-26T23:38:00",
+   "end": "2026-06-27T07:50:00",
+   "minutesAsleep": 460,
+   "timeInBed": 492,
+   "efficiency": 93,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 90
+    },
+    {
+     "level": "light",
+     "minutes": 257
+    },
+    {
+     "level": "rem",
+     "minutes": 113
+    },
+    {
+     "level": "wake",
+     "minutes": 32
+    }
+   ],
+   "score": 97,
+   "restingHR": 62.1
+  },
+  {
+   "date": "2026-06-28",
+   "start": "2026-06-27T23:47:00",
+   "end": "2026-06-28T08:08:00",
+   "minutesAsleep": 462,
+   "timeInBed": 501,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 83
+    },
+    {
+     "level": "light",
+     "minutes": 276
+    },
+    {
+     "level": "rem",
+     "minutes": 103
+    },
+    {
+     "level": "wake",
+     "minutes": 39
+    }
+   ],
+   "score": 94,
+   "restingHR": 60.8
+  },
+  {
+   "date": "2026-06-29",
+   "start": "2026-06-28T23:31:00",
+   "end": "2026-06-29T08:08:00",
+   "minutesAsleep": 471,
+   "timeInBed": 517,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 91
+    },
+    {
+     "level": "light",
+     "minutes": 281
+    },
+    {
+     "level": "rem",
+     "minutes": 99
+    },
+    {
+     "level": "wake",
+     "minutes": 46
+    }
+   ],
+   "score": 91,
+   "restingHR": 61.7
+  },
+  {
+   "date": "2026-06-30",
+   "start": "2026-06-29T23:27:00",
+   "end": "2026-06-30T07:16:00",
+   "minutesAsleep": 427,
+   "timeInBed": 469,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 93
+    },
+    {
+     "level": "light",
+     "minutes": 237
+    },
+    {
+     "level": "rem",
+     "minutes": 97
+    },
+    {
+     "level": "wake",
+     "minutes": 42
+    }
+   ],
+   "score": 87,
+   "restingHR": 61.2
+  },
+  {
+   "date": "2026-07-01",
+   "start": "2026-06-30T23:22:00",
+   "end": "2026-07-01T08:36:00",
+   "minutesAsleep": 506,
+   "timeInBed": 554,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 99
+    },
+    {
+     "level": "light",
+     "minutes": 281
+    },
+    {
+     "level": "rem",
+     "minutes": 126
+    },
+    {
+     "level": "wake",
+     "minutes": 48
+    }
+   ],
+   "score": 97,
+   "restingHR": 60.1
+  },
+  {
+   "date": "2026-07-02",
+   "start": "2026-07-01T23:45:00",
+   "end": "2026-07-02T07:21:00",
+   "minutesAsleep": 410,
+   "timeInBed": 456,
+   "efficiency": 89,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 68
+    },
+    {
+     "level": "light",
+     "minutes": 260
+    },
+    {
+     "level": "rem",
+     "minutes": 82
+    },
+    {
+     "level": "wake",
+     "minutes": 46
+    }
+   ],
+   "score": 84,
+   "restingHR": 57.3
+  },
+  {
+   "date": "2026-07-03",
+   "start": "2026-07-02T23:14:00",
+   "end": "2026-07-03T06:45:00",
+   "minutesAsleep": 427,
+   "timeInBed": 451,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 89
+    },
+    {
+     "level": "light",
+     "minutes": 233
+    },
+    {
+     "level": "rem",
+     "minutes": 105
+    },
+    {
+     "level": "wake",
+     "minutes": 24
+    }
+   ],
+   "score": 86,
+   "restingHR": 59.3
+  },
+  {
+   "date": "2026-07-04",
+   "start": "2026-07-03T23:42:00",
+   "end": "2026-07-04T06:55:00",
+   "minutesAsleep": 391,
+   "timeInBed": 433,
+   "efficiency": 90,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 69
+    },
+    {
+     "level": "light",
+     "minutes": 232
+    },
+    {
+     "level": "rem",
+     "minutes": 90
+    },
+    {
+     "level": "wake",
+     "minutes": 42
+    }
+   ],
+   "score": 74,
+   "restingHR": 57.9
+  },
+  {
+   "date": "2026-07-05",
+   "start": "2026-07-04T23:23:00",
+   "end": "2026-07-05T07:27:00",
+   "minutesAsleep": 451,
+   "timeInBed": 484,
+   "efficiency": 93,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 91
+    },
+    {
+     "level": "light",
+     "minutes": 260
+    },
+    {
+     "level": "rem",
+     "minutes": 100
+    },
+    {
+     "level": "wake",
+     "minutes": 33
+    }
+   ],
+   "score": 92,
+   "restingHR": 57.8
+  },
+  {
+   "date": "2026-07-06",
+   "start": "2026-07-05T23:14:00",
+   "end": "2026-07-06T07:02:00",
+   "minutesAsleep": 449,
+   "timeInBed": 468,
+   "efficiency": 95,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 73
+    },
+    {
+     "level": "light",
+     "minutes": 269
+    },
+    {
+     "level": "rem",
+     "minutes": 107
+    },
+    {
+     "level": "wake",
+     "minutes": 19
+    }
+   ],
+   "score": 86,
+   "restingHR": 51.8
+  },
+  {
+   "date": "2026-07-07",
+   "start": "2026-07-06T23:10:00",
+   "end": "2026-07-07T05:11:00",
+   "minutesAsleep": 332,
+   "timeInBed": 361,
+   "efficiency": 91,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 72
+    },
+    {
+     "level": "light",
+     "minutes": 180
+    },
+    {
+     "level": "rem",
+     "minutes": 80
+    },
+    {
+     "level": "wake",
+     "minutes": 29
+    }
+   ],
+   "score": 69,
+   "restingHR": 54.2
+  },
+  {
+   "date": "2026-07-08",
+   "start": "2026-07-07T23:16:00",
+   "end": "2026-07-08T08:20:00",
+   "minutesAsleep": 502,
+   "timeInBed": 544,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 99
+    },
+    {
+     "level": "light",
+     "minutes": 291
+    },
+    {
+     "level": "rem",
+     "minutes": 112
+    },
+    {
+     "level": "wake",
+     "minutes": 42
+    }
+   ],
+   "score": 97,
+   "restingHR": 53.2
+  },
+  {
+   "date": "2026-07-09",
+   "start": "2026-07-08T23:34:00",
+   "end": "2026-07-09T05:51:00",
+   "minutesAsleep": 357,
+   "timeInBed": 377,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 63
+    },
+    {
+     "level": "light",
+     "minutes": 217
+    },
+    {
+     "level": "rem",
+     "minutes": 77
+    },
+    {
+     "level": "wake",
+     "minutes": 20
+    }
+   ],
+   "score": 82,
+   "restingHR": 53.5
+  },
+  {
+   "date": "2026-07-10",
+   "start": "2026-07-09T23:45:00",
+   "end": "2026-07-10T05:29:00",
+   "minutesAsleep": 301,
+   "timeInBed": 344,
+   "efficiency": 87,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 61
+    },
+    {
+     "level": "light",
+     "minutes": 177
+    },
+    {
+     "level": "rem",
+     "minutes": 63
+    },
+    {
+     "level": "wake",
+     "minutes": 43
+    }
+   ],
+   "score": 58,
+   "restingHR": 55.0
+  },
+  {
+   "date": "2026-07-11",
+   "start": "2026-07-10T23:12:00",
+   "end": "2026-07-11T08:34:00",
+   "minutesAsleep": 518,
+   "timeInBed": 562,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 112
+    },
+    {
+     "level": "light",
+     "minutes": 286
+    },
+    {
+     "level": "rem",
+     "minutes": 120
+    },
+    {
+     "level": "wake",
+     "minutes": 44
+    }
+   ],
+   "score": 97,
+   "restingHR": 59.5
+  },
+  {
+   "date": "2026-07-12",
+   "start": "2026-07-11T23:43:00",
+   "end": "2026-07-12T07:26:00",
+   "minutesAsleep": 416,
+   "timeInBed": 463,
+   "efficiency": 89,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 85
+    },
+    {
+     "level": "light",
+     "minutes": 245
+    },
+    {
+     "level": "rem",
+     "minutes": 86
+    },
+    {
+     "level": "wake",
+     "minutes": 47
+    }
+   ],
+   "score": 80,
+   "restingHR": 59.8
+  },
+  {
+   "date": "2026-07-13",
+   "start": "2026-07-12T23:33:00",
+   "end": "2026-07-13T07:02:00",
+   "minutesAsleep": 400,
+   "timeInBed": 449,
+   "efficiency": 89,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 75
+    },
+    {
+     "level": "light",
+     "minutes": 239
+    },
+    {
+     "level": "rem",
+     "minutes": 86
+    },
+    {
+     "level": "wake",
+     "minutes": 49
+    }
+   ],
+   "score": 83,
+   "restingHR": 56.8
+  },
+  {
+   "date": "2026-07-14",
+   "start": "2026-07-13T23:35:00",
+   "end": "2026-07-14T08:51:00",
+   "minutesAsleep": 517,
+   "timeInBed": 556,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 94
+    },
+    {
+     "level": "light",
+     "minutes": 303
+    },
+    {
+     "level": "rem",
+     "minutes": 120
+    },
+    {
+     "level": "wake",
+     "minutes": 39
+    }
+   ],
+   "score": 97,
+   "restingHR": 55.1
+  },
+  {
+   "date": "2026-07-15",
+   "start": "2026-07-14T23:31:00",
+   "end": "2026-07-15T07:09:00",
+   "minutesAsleep": 434,
+   "timeInBed": 458,
+   "efficiency": 94,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 71
+    },
+    {
+     "level": "light",
+     "minutes": 260
+    },
+    {
+     "level": "rem",
+     "minutes": 103
+    },
+    {
+     "level": "wake",
+     "minutes": 24
+    }
+   ],
+   "score": 81,
+   "restingHR": 55.1
+  },
+  {
+   "date": "2026-07-16",
+   "start": "2026-07-15T23:39:00",
+   "end": "2026-07-16T06:56:00",
+   "minutesAsleep": 420,
+   "timeInBed": 437,
+   "efficiency": 96,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 82
+    },
+    {
+     "level": "light",
+     "minutes": 250
+    },
+    {
+     "level": "rem",
+     "minutes": 88
+    },
+    {
+     "level": "wake",
+     "minutes": 17
+    }
+   ],
+   "score": 83,
+   "restingHR": 61.4
+  },
+  {
+   "date": "2026-07-17",
+   "start": "2026-07-16T23:23:00",
+   "end": "2026-07-17T07:51:00",
+   "minutesAsleep": 471,
+   "timeInBed": 508,
+   "efficiency": 92,
+   "stages": [
+    {
+     "level": "deep",
+     "minutes": 85
+    },
+    {
+     "level": "light",
+     "minutes": 289
+    },
+    {
+     "level": "rem",
+     "minutes": 97
+    },
+    {
+     "level": "wake",
+     "minutes": 37
+    }
+   ],
+   "score": 93,
+   "restingHR": 61.9
+  }
+ ],
+ "workouts": [
+  {
+   "date": "2026-05-19",
+   "type": "Walk",
+   "minutes": 70,
+   "calories": 512,
+   "avgHR": 152
+  },
+  {
+   "date": "2026-05-21",
+   "type": "Walk",
+   "minutes": 74,
+   "calories": 328,
+   "avgHR": 123
+  },
+  {
+   "date": "2026-05-23",
+   "type": "Ride",
+   "minutes": 38,
+   "calories": 515,
+   "avgHR": 149,
+   "distanceKm": 6.56
+  },
+  {
+   "date": "2026-05-25",
+   "type": "Run",
+   "minutes": 68,
+   "calories": 549,
+   "avgHR": 125,
+   "distanceKm": 9.14
+  },
+  {
+   "date": "2026-05-27",
+   "type": "Ride",
+   "minutes": 44,
+   "calories": 302,
+   "avgHR": 121,
+   "distanceKm": 5.17
+  },
+  {
+   "date": "2026-05-29",
+   "type": "Walk",
+   "minutes": 62,
+   "calories": 292,
+   "avgHR": 118
+  },
+  {
+   "date": "2026-05-31",
+   "type": "Run",
+   "minutes": 40,
+   "calories": 278,
+   "avgHR": 130,
+   "distanceKm": 7.83
+  },
+  {
+   "date": "2026-06-02",
+   "type": "Aerobic workout",
+   "minutes": 34,
+   "calories": 277,
+   "avgHR": 136
+  },
+  {
+   "date": "2026-06-04",
+   "type": "Ride",
+   "minutes": 40,
+   "calories": 315,
+   "avgHR": 143,
+   "distanceKm": 4.18
+  },
+  {
+   "date": "2026-06-06",
+   "type": "Walk",
+   "minutes": 41,
+   "calories": 239,
+   "avgHR": 124
+  },
+  {
+   "date": "2026-06-08",
+   "type": "Walk",
+   "minutes": 52,
+   "calories": 245,
+   "avgHR": 120
+  },
+  {
+   "date": "2026-06-10",
+   "type": "Run",
+   "minutes": 49,
+   "calories": 199,
+   "avgHR": 148,
+   "distanceKm": 5.0
+  },
+  {
+   "date": "2026-06-12",
+   "type": "Run",
+   "minutes": 49,
+   "calories": 475,
+   "avgHR": 130,
+   "distanceKm": 5.29
+  },
+  {
+   "date": "2026-06-14",
+   "type": "Run",
+   "minutes": 44,
+   "calories": 326,
+   "avgHR": 131,
+   "distanceKm": 6.87
+  },
+  {
+   "date": "2026-06-16",
+   "type": "Walk",
+   "minutes": 70,
+   "calories": 536,
+   "avgHR": 142
+  },
+  {
+   "date": "2026-06-18",
+   "type": "Walk",
+   "minutes": 72,
+   "calories": 423,
+   "avgHR": 146
+  },
+  {
+   "date": "2026-06-20",
+   "type": "Aerobic workout",
+   "minutes": 55,
+   "calories": 183,
+   "avgHR": 140
+  },
+  {
+   "date": "2026-06-22",
+   "type": "Aerobic workout",
+   "minutes": 36,
+   "calories": 205,
+   "avgHR": 134
+  },
+  {
+   "date": "2026-06-24",
+   "type": "Walk",
+   "minutes": 54,
+   "calories": 538,
+   "avgHR": 134
+  },
+  {
+   "date": "2026-06-26",
+   "type": "Ride",
+   "minutes": 29,
+   "calories": 439,
+   "avgHR": 139,
+   "distanceKm": 3.11
+  },
+  {
+   "date": "2026-06-28",
+   "type": "Ride",
+   "minutes": 36,
+   "calories": 429,
+   "avgHR": 131,
+   "distanceKm": 6.19
+  },
+  {
+   "date": "2026-06-30",
+   "type": "Ride",
+   "minutes": 69,
+   "calories": 412,
+   "avgHR": 135,
+   "distanceKm": 5.76
+  },
+  {
+   "date": "2026-07-02",
+   "type": "Ride",
+   "minutes": 55,
+   "calories": 425,
+   "avgHR": 146,
+   "distanceKm": 6.07
+  },
+  {
+   "date": "2026-07-04",
+   "type": "Run",
+   "minutes": 73,
+   "calories": 286,
+   "avgHR": 131,
+   "distanceKm": 5.38
+  },
+  {
+   "date": "2026-07-06",
+   "type": "Ride",
+   "minutes": 53,
+   "calories": 243,
+   "avgHR": 147,
+   "distanceKm": 9.2
+  },
+  {
+   "date": "2026-07-08",
+   "type": "Run",
+   "minutes": 55,
+   "calories": 358,
+   "avgHR": 144,
+   "distanceKm": 6.0
+  },
+  {
+   "date": "2026-07-10",
+   "type": "Walk",
+   "minutes": 43,
+   "calories": 404,
+   "avgHR": 149
+  },
+  {
+   "date": "2026-07-12",
+   "type": "Run",
+   "minutes": 42,
+   "calories": 575,
+   "avgHR": 144,
+   "distanceKm": 6.06
+  },
+  {
+   "date": "2026-07-14",
+   "type": "Walk",
+   "minutes": 56,
+   "calories": 198,
+   "avgHR": 126
+  },
+  {
+   "date": "2026-07-16",
+   "type": "Ride",
+   "minutes": 39,
+   "calories": 562,
+   "avgHR": 123,
+   "distanceKm": 6.91
+  }
+ ],
+ "markers": [
+  {
+   "date": "2026-05-31",
+   "label": "Half-marathon \u2014 longest run of the block",
+   "kind": "info"
+  },
+  {
+   "date": "2026-06-19",
+   "label": "Short night before early flight \u2014 recovery dipped",
+   "kind": "warning"
+  },
+  {
+   "date": "2026-07-03",
+   "label": "Best HRV week of the block",
+   "kind": "positive"
+  }
+ ]
+}

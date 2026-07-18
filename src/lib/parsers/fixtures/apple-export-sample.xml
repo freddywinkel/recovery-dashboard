@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HealthData locale="en_US">
+ <ExportDate value="2024-03-03 09:15:22 -0800"/>
+ <Me HKCharacteristicTypeIdentifierDateOfBirth="1990-05-14" HKCharacteristicTypeIdentifierBiologicalSex="HKBiologicalSexMale" HKCharacteristicTypeIdentifierBloodType="HKBloodTypeAPositive" HKCharacteristicTypeIdentifierFitzpatrickSkinType="HKFitzpatrickSkinTypeIII" HKCharacteristicTypeIdentifierCardioFitnessMedicationsUse="None"/>
+
+ <!-- ======================= Night anchored 2024-03-01 ======================= -->
+ <!-- Apple Watch: inBed 23:20->06:30 (430), asleepUnspecified 23:50->06:20 (390) -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-02-29 23:20:00 -0800" endDate="2024-03-01 06:30:00 -0800" value="HKCategoryValueSleepAnalysisInBed"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-02-29 23:50:00 -0800" endDate="2024-03-01 06:20:00 -0800" value="HKCategoryValueSleepAnalysisAsleepUnspecified"/>
+ <!-- Duplicate night from a third-party app — must be filtered out (fewer tracked minutes) -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Sleep Cycle" sourceVersion="7.1" startDate="2024-03-01 00:10:00 -0800" endDate="2024-03-01 05:10:00 -0800" value="HKCategoryValueSleepAnalysisAsleepUnspecified"/>
+
+ <!-- Day 2024-03-01: HRV (sleep-window reading must win), RHR, steps, energy, VO2Max, mass, fat, SpO2, resp -->
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Fred&#x2019;s Apple Watch" unit="ms" startDate="2024-03-01 02:15:00 -0800" endDate="2024-03-01 02:15:00 -0800" value="48.5"/>
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Fred&#x2019;s Apple Watch" unit="ms" startDate="2024-03-01 14:20:00 -0800" endDate="2024-03-01 14:20:00 -0800" value="52.3"/>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-01 07:05:00 -0800" endDate="2024-03-01 07:05:00 -0800" value="54"/>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-01 18:12:00 -0800" endDate="2024-03-01 18:12:00 -0800" value="56"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Fred&#x2019;s iPhone" unit="count" startDate="2024-03-01 09:00:00 -0800" endDate="2024-03-01 10:00:00 -0800" value="3000"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Fred&#x2019;s Apple Watch" unit="count" startDate="2024-03-01 12:00:00 -0800" endDate="2024-03-01 13:00:00 -0800" value="2500"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Fred&#x2019;s Apple Watch" unit="count" startDate="2024-03-01 17:00:00 -0800" endDate="2024-03-01 18:00:00 -0800" value="1234"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Fred&#x2019;s Apple Watch" unit="kcal" startDate="2024-03-01 08:00:00 -0800" endDate="2024-03-01 09:00:00 -0800" value="300"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Fred&#x2019;s Apple Watch" unit="kcal" startDate="2024-03-01 16:00:00 -0800" endDate="2024-03-01 17:00:00 -0800" value="150"/>
+ <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Fred&#x2019;s Apple Watch" unit="ml/(kg*min)" startDate="2024-03-01 08:30:00 -0800" endDate="2024-03-01 08:30:00 -0800" value="42.5">
+  <MetadataEntry key="HKMetadataKeyDevicePlacement" value="Wrist"/>
+ </Record>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Withings" unit="lb" startDate="2024-03-01 07:30:00 -0800" endDate="2024-03-01 07:30:00 -0800" value="154.3"/>
+ <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="Withings" unit="%" startDate="2024-03-01 07:31:00 -0800" endDate="2024-03-01 07:31:00 -0800" value="0.182"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Fred&#x2019;s Apple Watch" unit="%" startDate="2024-03-01 02:30:00 -0800" endDate="2024-03-01 02:30:00 -0800" value="0.97"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Fred&#x2019;s Apple Watch" unit="%" startDate="2024-03-01 04:10:00 -0800" endDate="2024-03-01 04:10:00 -0800" value="0.98"/>
+ <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-01 03:00:00 -0800" endDate="2024-03-01 03:00:00 -0800" value="13.5"/>
+ <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-01 05:00:00 -0800" endDate="2024-03-01 05:00:00 -0800" value="14.5"/>
+ <!-- Ignored third-party types (type filtering) -->
+ <Record type="HKQuantityTypeIdentifierDietaryWater" sourceName="MyFitnessPal" unit="mL" startDate="2024-03-01 12:30:00 -0800" endDate="2024-03-01 12:30:00 -0800" value="500"/>
+ <Record type="HKQuantityTypeIdentifierFlightsClimbed" sourceName="Fred&#x2019;s iPhone" unit="count" startDate="2024-03-01 15:00:00 -0800" endDate="2024-03-01 15:00:00 -0800" value="6"/>
+ <ActivitySummary dateComponents="2024-03-01" activeEnergyBurned="450" activeEnergyBurnedGoal="600" appleExerciseTime="31" appleStandHours="11"/>
+
+ <!-- ======================= Night anchored 2024-03-02 ======================= -->
+ <!-- Watch: inBed 460; stages deep 90 / light 255 / rem 60 / wake 20; asleep 405 -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-01 23:10:00 -0800" endDate="2024-03-02 06:50:00 -0800" value="HKCategoryValueSleepAnalysisInBed"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-01 23:40:00 -0800" endDate="2024-03-02 01:10:00 -0800" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-02 01:10:00 -0800" endDate="2024-03-02 02:40:00 -0800" value="HKCategoryValueSleepAnalysisAsleepDeep"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-02 02:40:00 -0800" endDate="2024-03-02 04:00:00 -0800" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-02 04:00:00 -0800" endDate="2024-03-02 05:00:00 -0800" value="HKCategoryValueSleepAnalysisAsleepREM"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-02 05:00:00 -0800" endDate="2024-03-02 05:20:00 -0800" value="HKCategoryValueSleepAnalysisAwake"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-02 05:20:00 -0800" endDate="2024-03-02 06:45:00 -0800" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <!-- Duplicate from Sleep Cycle — must be filtered out -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Sleep Cycle" sourceVersion="7.1" startDate="2024-03-02 00:05:00 -0800" endDate="2024-03-02 04:05:00 -0800" value="HKCategoryValueSleepAnalysisAsleepUnspecified"/>
+
+ <!-- Day 2024-03-02: HRV sleep-window (03:30, 55.1) must beat later morning reading (09:45, 58.2) -->
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Fred&#x2019;s Apple Watch" unit="ms" startDate="2024-03-02 03:30:00 -0800" endDate="2024-03-02 03:30:00 -0800" value="55.1"/>
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Fred&#x2019;s Apple Watch" unit="ms" startDate="2024-03-02 09:45:00 -0800" endDate="2024-03-02 09:45:00 -0800" value="58.2"/>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-02 08:00:00 -0800" endDate="2024-03-02 08:00:00 -0800" value="55"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Fred&#x2019;s Apple Watch" unit="count" startDate="2024-03-02 10:00:00 -0800" endDate="2024-03-02 11:00:00 -0800" value="8000"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Fred&#x2019;s Apple Watch" unit="count" startDate="2024-03-02 15:00:00 -0800" endDate="2024-03-02 16:00:00 -0800" value="2000"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Fred&#x2019;s Apple Watch" unit="kcal" startDate="2024-03-02 07:00:00 -0800" endDate="2024-03-02 08:30:00 -0800" value="600"/>
+ <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Fred&#x2019;s Apple Watch" unit="ml/(kg*min)" startDate="2024-03-02 08:00:00 -0800" endDate="2024-03-02 08:00:00 -0800" value="42.8"/>
+ <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Fred&#x2019;s Apple Watch" unit="ml/(kg*min)" startDate="2024-03-02 20:15:00 -0800" endDate="2024-03-02 20:15:00 -0800" value="43.1"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Withings" unit="kg" startDate="2024-03-02 07:35:00 -0800" endDate="2024-03-02 07:35:00 -0800" value="70.2"/>
+ <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="Withings" unit="%" startDate="2024-03-02 07:36:00 -0800" endDate="2024-03-02 07:36:00 -0800" value="0.181"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Fred&#x2019;s Apple Watch" unit="%" startDate="2024-03-02 03:00:00 -0800" endDate="2024-03-02 03:00:00 -0800" value="0.96"/>
+ <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-02 04:00:00 -0800" endDate="2024-03-02 04:00:00 -0800" value="14"/>
+ <Record type="HKCategoryTypeIdentifierMindfulSession" sourceName="Headspace" startDate="2024-03-02 21:00:00 -0800" endDate="2024-03-02 21:10:00 -0800" value="HKCategoryValueNotApplicable"/>
+
+ <!-- One Running workout, non-self-closing (has MetadataEntry children) -->
+ <Workout workoutActivityType="HKWorkoutActivityTypeRunning" duration="32.5" durationUnit="min" totalDistance="5.2" totalDistanceUnit="km" totalEnergyBurned="320" totalEnergyBurnedUnit="kcal" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" creationDate="2024-03-02 08:05:00 -0800" startDate="2024-03-02 07:30:00 -0800" endDate="2024-03-02 08:02:30 -0800">
+  <MetadataEntry key="HKElevationAscended" value="42 m"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierHeartRate" startDate="2024-03-02 07:30:00 -0800" endDate="2024-03-02 08:02:30 -0800" average="152" minimum="118" maximum="171" unit="count/min"/>
+ </Workout>
+
+ <!-- ======================= Night anchored 2024-03-03 ======================= -->
+ <!-- Watch: inBed 470; stages deep 60 / light 320 / rem 60; asleep 440 -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-02 23:05:00 -0800" endDate="2024-03-03 06:55:00 -0800" value="HKCategoryValueSleepAnalysisInBed"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-02 23:30:00 -0800" endDate="2024-03-03 02:00:00 -0800" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-03 02:00:00 -0800" endDate="2024-03-03 03:00:00 -0800" value="HKCategoryValueSleepAnalysisAsleepDeep"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-03 03:00:00 -0800" endDate="2024-03-03 04:00:00 -0800" value="HKCategoryValueSleepAnalysisAsleepREM"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Fred&#x2019;s Apple Watch" sourceVersion="10.3" startDate="2024-03-03 04:00:00 -0800" endDate="2024-03-03 06:50:00 -0800" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+
+ <!-- Day 2024-03-03: HRV has NO morning reading → fallback daily average (61+65)/2 = 63 -->
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Fred&#x2019;s Apple Watch" unit="ms" startDate="2024-03-03 15:10:00 -0800" endDate="2024-03-03 15:10:00 -0800" value="61"/>
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Fred&#x2019;s Apple Watch" unit="ms" startDate="2024-03-03 16:40:00 -0800" endDate="2024-03-03 16:40:00 -0800" value="65"/>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-03 07:50:00 -0800" endDate="2024-03-03 07:50:00 -0800" value="53"/>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Fred&#x2019;s Apple Watch" unit="count/min" startDate="2024-03-03 19:20:00 -0800" endDate="2024-03-03 19:20:00 -0800" value="57"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Fred&#x2019;s iPhone" unit="count" startDate="2024-03-03 11:00:00 -0800" endDate="2024-03-03 12:00:00 -0800" value="500"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Fred&#x2019;s Apple Watch" unit="kcal" startDate="2024-03-03 10:00:00 -0800" endDate="2024-03-03 11:00:00 -0800" value="120"/>
+</HealthData>

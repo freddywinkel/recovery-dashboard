@@ -1,0 +1,148 @@
+import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import type { DailyMetrics } from '@/lib/types'
+import {
+  AXIS_TICK,
+  EmptyState,
+  Panel,
+  TOOLTIP_LABEL_STYLE,
+  TOOLTIP_STYLE,
+  ZONE_HEX,
+  fmtDay,
+  rollingMedian,
+} from './_shared'
+
+interface HeartTrendChartProps {
+  daily: DailyMetrics[]
+}
+
+interface Row {
+  label: string
+  hrv: number | null
+  hrvMed: number | null
+  rhr: number | null
+  rhrMed: number | null
+}
+
+function Series({
+  data,
+  dataKey,
+  medKey,
+  name,
+  color,
+  unit,
+}: {
+  data: Row[]
+  dataKey: 'hrv' | 'rhr'
+  medKey: 'hrvMed' | 'rhrMed'
+  name: string
+  color: string
+  unit: string
+}) {
+  return (
+    <div>
+      <div className="mb-1 flex items-center gap-4 text-[11px] text-zinc-500">
+        <span className="flex items-center gap-1.5">
+          <span className="h-0.5 w-4 rounded" style={{ backgroundColor: color }} />
+          {name} ({unit})
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-0 w-4 border-t border-dashed border-zinc-500" />
+          7-day median
+        </span>
+      </div>
+      <ResponsiveContainer width="100%" height={180}>
+        <LineChart data={data} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
+          <XAxis
+            dataKey="label"
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={{ stroke: '#27272a' }}
+            minTickGap={24}
+          />
+          <YAxis
+            domain={['auto', 'auto']}
+            width={32}
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={false}
+          />
+          <Tooltip
+            contentStyle={TOOLTIP_STYLE}
+            labelStyle={TOOLTIP_LABEL_STYLE}
+            cursor={{ stroke: '#3f3f46' }}
+            formatter={(v: unknown) => [`${v} ${unit}`]}
+          />
+          <Line isAnimationActive={false}
+            type="monotone"
+            dataKey={dataKey}
+            name={name}
+            stroke={color}
+            strokeWidth={1.8}
+            dot={false}
+            connectNulls={false}
+          />
+          <Line isAnimationActive={false}
+            type="monotone"
+            dataKey={medKey}
+            name="7-day median"
+            stroke="#71717a"
+            strokeDasharray="4 4"
+            strokeWidth={1.2}
+            dot={false}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  )
+}
+
+/**
+ * Stacked twin charts: HRV (ms, emerald) and resting HR (bpm, rose), each with
+ * a dashed trailing 7-day median. Missing days render as gaps.
+ */
+export function HeartTrendChart({ daily }: HeartTrendChartProps) {
+  const sorted = [...daily].sort((a, b) => a.date.localeCompare(b.date))
+  const hrvMed = rollingMedian(sorted.map((d) => d.hrv))
+  const rhrMed = rollingMedian(sorted.map((d) => d.restingHR))
+  const data: Row[] = sorted.map((d, i) => ({
+    label: fmtDay(d.date),
+    hrv: d.hrv ?? null,
+    hrvMed: hrvMed[i],
+    rhr: d.restingHR ?? null,
+    rhrMed: rhrMed[i],
+  }))
+
+  const hasHrv = data.some((r) => r.hrv != null)
+  const hasRhr = data.some((r) => r.rhr != null)
+
+  return (
+    <Panel title="Heart trends">
+      {!hasHrv && !hasRhr ? (
+        <EmptyState height={200} />
+      ) : (
+        <div className="space-y-5">
+          {hasHrv ? (
+            <Series
+              data={data}
+              dataKey="hrv"
+              medKey="hrvMed"
+              name="HRV"
+              color={ZONE_HEX.green}
+              unit="ms"
+            />
+          ) : null}
+          {hasRhr ? (
+            <Series
+              data={data}
+              dataKey="rhr"
+              medKey="rhrMed"
+              name="Resting HR"
+              color={ZONE_HEX.red}
+              unit="bpm"
+            />
+          ) : null}
+        </div>
+      )}
+    </Panel>
+  )
+}
