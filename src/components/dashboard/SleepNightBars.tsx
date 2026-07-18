@@ -21,6 +21,13 @@ const STAGE_COLOR = {
 
 const MAX_NIGHTS = 14
 
+const STAGES = [
+  ['Deep', STAGE_COLOR.deep],
+  ['REM', STAGE_COLOR.rem],
+  ['Light', STAGE_COLOR.light],
+  ['Wake', STAGE_COLOR.wake],
+] as const
+
 interface NightRow {
   date: string
   label: string
@@ -45,13 +52,16 @@ function SleepTip({
   if (!active || !payload || payload.length === 0) return null
   const n = payload[0].payload
   return (
-    <div className="rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs shadow-lg">
-      <div className="font-medium text-zinc-100">{n.label}</div>
-      <div className="mt-0.5 tabular-nums text-zinc-400">
+    <div className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs shadow-lg">
+      <div className="flex items-baseline justify-between gap-6">
+        <span className="font-medium text-zinc-100">{n.label}</span>
+        <span className="tabular-nums text-zinc-300">{n.asleepH.toFixed(1)} h asleep</span>
+      </div>
+      <div className="mt-0.5 tabular-nums text-zinc-500">
         {n.startTime} – {n.endTime}
         {n.efficiency != null ? ` · ${n.efficiency}% efficiency` : ''}
       </div>
-      <div className="mt-1.5 space-y-0.5 tabular-nums">
+      <div className="mt-1.5 space-y-0.5">
         {(
           [
             ['Deep', n.deep, STAGE_COLOR.deep],
@@ -60,10 +70,12 @@ function SleepTip({
             ['Wake', n.wake, STAGE_COLOR.wake],
           ] as const
         ).map(([name, hrs, color]) => (
-          <div key={name} className="flex items-center gap-1.5 text-zinc-300">
-            <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: color }} />
+          <div key={name} className="flex items-center gap-1.5">
+            <span className="h-2 w-2 shrink-0 rounded-sm" style={{ backgroundColor: color }} />
             <span className="w-10 text-zinc-500">{name}</span>
-            {hrs.toFixed(1)} h
+            <span className="flex-1 text-right tabular-nums text-zinc-200">
+              {hrs.toFixed(1)} h
+            </span>
           </div>
         ))}
       </div>
@@ -72,8 +84,9 @@ function SleepTip({
 }
 
 /**
- * Horizontal stacked stage bars per night (deep/rem/light/wake), asleep-hours
- * label at each bar end, dashed 8h reference. Shows the most recent 14 nights.
+ * Horizontal stacked stage bars per night (deep/rem/light/wake) with rounded
+ * outer ends, asleep-hours label at each bar end, dashed 8h reference and
+ * legend chips. Shows the most recent 14 nights.
  */
 export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
   const sorted = [...nights].sort((a, b) => a.date.localeCompare(b.date)).slice(-MAX_NIGHTS)
@@ -113,7 +126,7 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
             <BarChart
               data={rows}
               layout="vertical"
-              margin={{ top: 4, right: 44, bottom: 0, left: 0 }}
+              margin={{ top: 4, right: 48, bottom: 0, left: 0 }}
               barCategoryGap="32%"
             >
               <XAxis
@@ -127,7 +140,7 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
               <YAxis
                 type="category"
                 dataKey="label"
-                width={44}
+                width={46}
                 tick={AXIS_TICK}
                 tickLine={false}
                 axisLine={false}
@@ -139,10 +152,23 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
                 strokeDasharray="4 4"
                 label={{ value: '8h', position: 'top', fill: '#71717a', fontSize: 10 }}
               />
-              <Bar dataKey="deep" stackId="s" fill={STAGE_COLOR.deep} isAnimationActive={false} />
+              {/* outer ends rounded: first segment on the left, last on the right */}
+              <Bar
+                dataKey="deep"
+                stackId="s"
+                fill={STAGE_COLOR.deep}
+                radius={[3, 0, 0, 3]}
+                isAnimationActive={false}
+              />
               <Bar dataKey="rem" stackId="s" fill={STAGE_COLOR.rem} isAnimationActive={false} />
               <Bar dataKey="light" stackId="s" fill={STAGE_COLOR.light} isAnimationActive={false} />
-              <Bar dataKey="wake" stackId="s" fill={STAGE_COLOR.wake} isAnimationActive={false}>
+              <Bar
+                dataKey="wake"
+                stackId="s"
+                fill={STAGE_COLOR.wake}
+                radius={[0, 3, 3, 0]}
+                isAnimationActive={false}
+              >
                 <LabelList
                   dataKey="asleepH"
                   position="right"
@@ -153,16 +179,12 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
-          <div className="mt-2 flex items-center gap-4 text-[10px] text-zinc-500">
-            {(
-              [
-                ['Deep', STAGE_COLOR.deep],
-                ['REM', STAGE_COLOR.rem],
-                ['Light', STAGE_COLOR.light],
-                ['Wake', STAGE_COLOR.wake],
-              ] as const
-            ).map(([name, color]) => (
-              <span key={name} className="flex items-center gap-1.5">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            {STAGES.map(([name, color]) => (
+              <span
+                key={name}
+                className="flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/60 px-2 py-0.5 text-[10px] text-zinc-400"
+              >
                 <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: color }} />
                 {name}
               </span>

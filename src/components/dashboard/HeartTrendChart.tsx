@@ -1,4 +1,12 @@
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import {
+  Area,
+  ComposedChart,
+  Line,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import type { DailyMetrics } from '@/lib/types'
 import {
   AXIS_TICK,
@@ -38,6 +46,7 @@ function Series({
   color: string
   unit: string
 }) {
+  const fillId = `${dataKey}Fill`
   return (
     <div>
       <div className="mb-1 flex items-center gap-4 text-[11px] text-zinc-500">
@@ -51,7 +60,13 @@ function Series({
         </span>
       </div>
       <ResponsiveContainer width="100%" height={180}>
-        <LineChart data={data} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
+        <ComposedChart data={data} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
+          <defs>
+            <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={color} stopOpacity={0.12} />
+              <stop offset="100%" stopColor={color} stopOpacity={0} />
+            </linearGradient>
+          </defs>
           <XAxis
             dataKey="label"
             tick={AXIS_TICK}
@@ -72,16 +87,19 @@ function Series({
             cursor={{ stroke: '#3f3f46' }}
             formatter={(v: unknown) => [`${v} ${unit}`]}
           />
-          <Line isAnimationActive={false}
+          <Area
+            isAnimationActive={false}
             type="monotone"
             dataKey={dataKey}
             name={name}
             stroke={color}
-            strokeWidth={1.8}
+            strokeWidth={1.75}
+            fill={`url(#${fillId})`}
             dot={false}
             connectNulls={false}
           />
-          <Line isAnimationActive={false}
+          <Line
+            isAnimationActive={false}
             type="monotone"
             dataKey={medKey}
             name="7-day median"
@@ -90,15 +108,16 @@ function Series({
             strokeWidth={1.2}
             dot={false}
           />
-        </LineChart>
+        </ComposedChart>
       </ResponsiveContainer>
     </div>
   )
 }
 
 /**
- * Stacked twin charts: HRV (ms, emerald) and resting HR (bpm, rose), each with
- * a dashed trailing 7-day median. Missing days render as gaps.
+ * Stacked twin charts: HRV (ms, emerald) and resting HR (bpm, rose), each an
+ * area with a 12% → 0 gradient fill and a dashed zinc 7-day median.
+ * Missing days render as gaps.
  */
 export function HeartTrendChart({ daily }: HeartTrendChartProps) {
   const sorted = [...daily].sort((a, b) => a.date.localeCompare(b.date))

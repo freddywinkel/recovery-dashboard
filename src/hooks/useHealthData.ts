@@ -11,6 +11,8 @@ export interface HealthDataState {
   report: RecoveryReport | null
   loading: boolean
   error: string | null
+  /** One-line confirmation after a successful import, e.g. "Apple Health export — 106 days imported". */
+  success: string | null
   /** Detect the export type (.zip / .xml), parse it locally and replace the current dataset. */
   importFile: (file: File) => Promise<void>
   /** Re-attempt loading the bundled demo dataset (used by the error card). */
@@ -65,11 +67,18 @@ async function parseImportFile(file: File): Promise<HealthDataset> {
  * swaps both dataset and report; failures surface as an `error` string while
  * the previous dataset stays on screen.
  */
+const SOURCE_LABEL: Record<HealthDataset['source'], string> = {
+  'google-health': 'Google Health export',
+  'apple-health': 'Apple Health export',
+  demo: 'Demo dataset',
+}
+
 export function useHealthData(): HealthDataState {
   const [dataset, setDataset] = useState<HealthDataset | null>(null)
   const [report, setReport] = useState<RecoveryReport | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState<string | null>(null)
   // Generation counter guards against stale async completions (StrictMode
   // double-effect, or a demo fetch resolving after an import started).
   const gen = useRef(0)
@@ -83,6 +92,7 @@ export function useHealthData(): HealthDataState {
     const g = ++gen.current
     setLoading(true)
     setError(null)
+    setSuccess(null)
     try {
       const ds = await loadDemo()
       if (g !== gen.current) return
@@ -104,10 +114,12 @@ export function useHealthData(): HealthDataState {
       const g = ++gen.current
       setLoading(true)
       setError(null)
+      setSuccess(null)
       try {
         const ds = await parseImportFile(file)
         if (g !== gen.current) return
         applyDataset(ds)
+        setSuccess(`${SOURCE_LABEL[ds.source] ?? 'Health export'} — ${ds.daily.length} days imported`)
       } catch (e) {
         if (g !== gen.current) return
         setError(e instanceof Error ? e.message : `Could not parse ${file.name}`)
@@ -118,5 +130,13 @@ export function useHealthData(): HealthDataState {
     [applyDataset],
   )
 
-  return { dataset, report, loading, error, importFile, retryDemo: () => void bootDemo() }
+  return {
+    dataset,
+    report,
+    loading,
+    error,
+    success,
+    importFile,
+    retryDemo: () => void bootDemo(),
+  }
 }

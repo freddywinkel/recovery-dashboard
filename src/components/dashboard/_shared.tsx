@@ -9,16 +9,18 @@ export const ZONE_HEX = {
   red: '#fb7185', // rose-400
 } as const
 
-/** Shared dark recharts tooltip chrome (zinc-900 bg, zinc-700 border). */
+/** Shared dark recharts tooltip chrome (zinc-900 bg, zinc-800 border, tabular values). */
 export const TOOLTIP_STYLE: CSSProperties = {
   backgroundColor: '#18181b', // zinc-900
-  border: '1px solid #3f3f46', // zinc-700
+  border: '1px solid #27272a', // zinc-800
   borderRadius: 8,
   fontSize: 12,
   color: '#e4e4e7', // zinc-200
+  fontVariantNumeric: 'tabular-nums',
+  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
 }
 
-export const TOOLTIP_LABEL_STYLE: CSSProperties = { color: '#fafafa', marginBottom: 2 }
+export const TOOLTIP_LABEL_STYLE: CSSProperties = { color: '#a1a1aa', marginBottom: 2 }
 
 export const AXIS_TICK = { fill: '#71717a', fontSize: 11 } as const
 
@@ -31,20 +33,29 @@ export function EmptyState({ height = 180 }: { height?: number }) {
   )
 }
 
-/** Standard dashboard panel: shadcn Card, zinc-900/60 bg, zinc-800 border, 12px zinc-400 title. */
+/**
+ * Standard dashboard panel: subtle gradient surface (zinc-900/70 → zinc-900/40),
+ * 1px zinc-800/80 border, rounded-xl, 12px zinc-400 title with optional right slot.
+ */
 export function Panel({
   title,
+  right,
   children,
   className = '',
 }: {
   title: ReactNode
+  /** Optional content rendered at the right end of the title row. */
+  right?: ReactNode
   children: ReactNode
   className?: string
 }) {
   return (
-    <Card className={`border-zinc-800 bg-zinc-900/60 ${className}`}>
-      <CardHeader className="pb-2 pt-4">
+    <Card
+      className={`rounded-xl border-zinc-800/80 bg-gradient-to-b from-zinc-900/70 to-zinc-900/40 ${className}`}
+    >
+      <CardHeader className="flex-row items-center justify-between space-y-0 pb-2 pt-4">
         <CardTitle className="text-xs font-medium text-zinc-400">{title}</CardTitle>
+        {right ? <div className="shrink-0">{right}</div> : null}
       </CardHeader>
       <CardContent className="pb-4">{children}</CardContent>
     </Card>

@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { AppHeader } from '@/components/AppHeader'
+import { UpdatePrompt } from '@/components/pwa/UpdatePrompt'
 import { useHealthData } from '@/hooks/useHealthData'
 import type { DailyMetrics } from '@/lib/types'
 import {
@@ -62,7 +63,7 @@ function fmtSigned(v: number, digits = 1): string {
 }
 
 export default function App() {
-  const { dataset, report, loading, error, importFile, retryDemo } = useHealthData()
+  const { dataset, report, loading, error, success, importFile, retryDemo } = useHealthData()
 
   const daily = useMemo(
     () => [...(dataset?.daily ?? [])].sort((a, b) => a.date.localeCompare(b.date)),
@@ -72,7 +73,7 @@ export default function App() {
   // ---- Initial-load states -------------------------------------------------
   if (loading && !dataset) {
     return (
-      <div className="dark flex min-h-screen items-center justify-center bg-zinc-950 text-zinc-100">
+      <div className="dark flex min-h-dvh items-center justify-center bg-zinc-950 text-zinc-100">
         <div className="flex flex-col items-center gap-3">
           <Spinner className="size-6 text-emerald-400" />
           <p className="text-sm text-zinc-500">Loading demo data…</p>
@@ -83,7 +84,7 @@ export default function App() {
 
   if (!dataset) {
     return (
-      <div className="dark flex min-h-screen items-center justify-center bg-zinc-950 px-6 text-zinc-100">
+      <div className="dark flex min-h-dvh items-center justify-center bg-zinc-950 px-6 text-zinc-100">
         <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 text-center">
           <TriangleAlert className="mx-auto h-6 w-6 text-amber-400" strokeWidth={2} />
           <h2 className="mt-3 text-base font-medium text-zinc-100">
@@ -222,17 +223,17 @@ export default function App() {
   const latestDay = report?.latest
 
   return (
-    <div className="dark min-h-screen bg-zinc-950 text-zinc-100 [font-variant-numeric:tabular-nums]">
+    <div className="dark min-h-dvh overflow-x-clip bg-zinc-950 text-zinc-100 [font-variant-numeric:tabular-nums]">
       <AppHeader dataset={dataset} />
 
       <main className="mx-auto w-full max-w-6xl px-6 py-6">
         <Tabs defaultValue="overview">
-          <TabsList className="border border-zinc-800 bg-zinc-900/60">
+          <TabsList className="flex h-11 w-full max-w-full overflow-x-auto border border-zinc-800 bg-zinc-900/60 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TABS.map((m) => (
               <TabsTrigger
                 key={m.id}
                 value={m.id}
-                className="gap-2 data-[state=active]:bg-zinc-800 data-[state=active]:text-zinc-50"
+                className="shrink-0 gap-2 data-[state=active]:bg-zinc-800 data-[state=active]:text-zinc-50"
               >
                 <m.icon className="h-4 w-4" strokeWidth={2} />
                 {m.label}
@@ -268,8 +269,12 @@ export default function App() {
 
           <TabsContent value="sleep" className="mt-6">
             <div className="grid items-start gap-4 xl:grid-cols-2">
-              <SleepNightBars nights={dataset.nights} />
-              <SleepCellField nights={dataset.nights} />
+              <div className="min-w-0">
+                <SleepNightBars nights={dataset.nights} />
+              </div>
+              <div className="min-w-0">
+                <SleepCellField nights={dataset.nights} />
+              </div>
             </div>
           </TabsContent>
 
@@ -289,7 +294,12 @@ export default function App() {
             <div className="grid items-start gap-4 lg:grid-cols-2">
               <div className="space-y-4">
                 <Panel title="Import your data">
-                  <UploadZone onFile={(f) => void importFile(f)} busy={loading} error={error} />
+                  <UploadZone
+                    onFile={(f) => void importFile(f)}
+                    busy={loading}
+                    error={error}
+                    success={success}
+                  />
                   <p className="mt-3 text-xs leading-5 text-zinc-500">
                     Everything is parsed locally in your browser — nothing leaves this device. A
                     successful import replaces the currently loaded dataset.
@@ -321,18 +331,20 @@ export default function App() {
         </Tabs>
 
         {/* Zone accent legend: emerald / amber / rose are the only accent colors */}
-        <footer className="mt-10 flex items-center gap-5 border-t border-zinc-900 pt-4 text-xs text-zinc-600">
-          <span className="flex items-center gap-1.5">
+        <footer className="mt-10 flex flex-wrap items-center gap-5 border-t border-zinc-900 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-xs text-zinc-600">
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
             <span className="h-2 w-2 rounded-full bg-emerald-400" /> green — recovered
           </span>
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
             <span className="h-2 w-2 rounded-full bg-amber-400" /> amber — strained
           </span>
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
             <span className="h-2 w-2 rounded-full bg-rose-400" /> red — at risk
           </span>
         </footer>
       </main>
+
+      <UpdatePrompt />
     </div>
   )
 }

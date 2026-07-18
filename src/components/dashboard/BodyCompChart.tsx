@@ -1,4 +1,4 @@
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { DailyMetrics } from '@/lib/types'
 import {
   AXIS_TICK,
@@ -16,7 +16,8 @@ interface BodyCompChartProps {
 
 /**
  * Weight (kg, emerald, with points, left axis) and body fat % (amber, right
- * axis) as two lines with a shared dark tooltip. Missing days render as gaps.
+ * axis) as gradient-filled areas with a shared dark tooltip. Missing days
+ * render as gaps.
  */
 export function BodyCompChart({ daily }: BodyCompChartProps) {
   const sorted = [...daily].sort((a, b) => a.date.localeCompare(b.date))
@@ -36,7 +37,17 @@ export function BodyCompChart({ daily }: BodyCompChartProps) {
       ) : (
         <>
           <ResponsiveContainer width="100%" height={220}>
-            <LineChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }}>
+            <AreaChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }}>
+              <defs>
+                <linearGradient id="weightFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={ZONE_HEX.green} stopOpacity={0.15} />
+                  <stop offset="100%" stopColor={ZONE_HEX.green} stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="bodyFatFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={ZONE_HEX.amber} stopOpacity={0.12} />
+                  <stop offset="100%" stopColor={ZONE_HEX.amber} stopOpacity={0} />
+                </linearGradient>
+              </defs>
               <XAxis
                 dataKey="label"
                 tick={AXIS_TICK}
@@ -70,30 +81,34 @@ export function BodyCompChart({ daily }: BodyCompChartProps) {
                 }
               />
               {hasWeight ? (
-                <Line isAnimationActive={false}
+                <Area
+                  isAnimationActive={false}
                   yAxisId="w"
                   type="monotone"
                   dataKey="weight"
                   name="Weight"
                   stroke={ZONE_HEX.green}
                   strokeWidth={1.8}
+                  fill="url(#weightFill)"
                   dot={{ r: 2, fill: ZONE_HEX.green, strokeWidth: 0 }}
-                  connectNulls={false}
+                  connectNulls
                 />
               ) : null}
               {hasBodyFat ? (
-                <Line isAnimationActive={false}
+                <Area
+                  isAnimationActive={false}
                   yAxisId="bf"
                   type="monotone"
                   dataKey="bodyFat"
                   name="Body fat"
                   stroke={ZONE_HEX.amber}
                   strokeWidth={1.6}
+                  fill="url(#bodyFatFill)"
                   dot={false}
                   connectNulls={false}
                 />
               ) : null}
-            </LineChart>
+            </AreaChart>
           </ResponsiveContainer>
           <div className="mt-2 flex items-center gap-4 text-[11px] text-zinc-500">
             {hasWeight ? (

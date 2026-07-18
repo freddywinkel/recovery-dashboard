@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { SleepNight } from '@/lib/types'
 import { EmptyState, Panel, ZONE_HEX, fmtDay, fmtMinutes } from './_shared'
 
@@ -15,10 +16,17 @@ function cellColor(hoursAsleep: number): string {
   return ZONE_HEX.green
 }
 
+const KEY = [
+  ['<6 h', ZONE_HEX.red],
+  ['6–7 h', ZONE_HEX.amber],
+  ['≥7 h', ZONE_HEX.green],
+] as const
+
 /**
  * Pure CSS-grid heat field: one column per night, 8 cells of 1h each (scaled
  * to needMin), filled bottom-up, partial last cell via CSS gradient, color by
- * duration state (<6h rose, 6–7h amber, ≥7h emerald).
+ * duration state (<6h rose, 6–7h amber, ≥7h emerald). Hovering a column gives
+ * it a soft zone-colored highlight.
  */
 export function SleepCellField({ nights, needMin = 480 }: SleepCellFieldProps) {
   const sorted = [...nights].sort((a, b) => a.date.localeCompare(b.date))
@@ -45,11 +53,16 @@ export function SleepCellField({ nights, needMin = 480 }: SleepCellFieldProps) {
       ) : (
         <>
           <div
-            className="grid gap-[2px]"
-            style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(3px, 1fr))` }}
+            className="grid gap-[3px]"
+            style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}
           >
             {cols.map((c) => (
-              <div key={c.date} className="flex flex-col-reverse gap-[2px]" title={c.title}>
+              <div
+                key={c.date}
+                className="flex flex-col-reverse gap-[2px] rounded-[4px] p-[2px] -m-[2px] transition-colors duration-150 hover:bg-[var(--col-hover)]"
+                style={{ '--col-hover': `${c.color}1a` } as CSSProperties}
+                title={c.title}
+              >
                 {Array.from({ length: 8 }, (_, i) => {
                   const f = Math.max(0, Math.min(1, c.fill - i))
                   const background =
@@ -58,7 +71,7 @@ export function SleepCellField({ nights, needMin = 480 }: SleepCellFieldProps) {
                       : f <= 0
                         ? UNFILLED
                         : `linear-gradient(to top, ${c.color} ${(f * 100).toFixed(1)}%, ${UNFILLED} ${(f * 100).toFixed(1)}%)`
-                  return <div key={i} className="h-3 rounded-[2px]" style={{ background }} />
+                  return <div key={i} className="h-[14px] rounded-[2px]" style={{ background }} />
                 })}
               </div>
             ))}
@@ -68,19 +81,16 @@ export function SleepCellField({ nights, needMin = 480 }: SleepCellFieldProps) {
             {cols.length > 2 ? <span>{labels[mid]}</span> : null}
             {cols.length > 1 ? <span>{labels[labels.length - 1]}</span> : null}
           </div>
-          <div className="mt-2 flex items-center gap-4 text-[10px] text-zinc-500">
-            <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: ZONE_HEX.red }} />
-              &lt;6 h
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: ZONE_HEX.amber }} />
-              6–7 h
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: ZONE_HEX.green }} />
-              ≥7 h
-            </span>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            {KEY.map(([label, color]) => (
+              <span
+                key={label}
+                className="flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/60 px-2 py-0.5 text-[10px] tabular-nums text-zinc-400"
+              >
+                <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: color }} />
+                {label}
+              </span>
+            ))}
           </div>
         </>
       )}

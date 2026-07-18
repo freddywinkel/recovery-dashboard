@@ -8,7 +8,7 @@ interface AppHeaderProps {
 
 export function AppHeader({ dataset }: AppHeaderProps) {
   return (
-    <header className="flex items-center justify-between border-b border-zinc-800 px-6 py-4">
+    <header className="flex items-center justify-between border-b border-zinc-800 px-6 py-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))]">
       <div className="flex items-center gap-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 ring-1 ring-emerald-500/30">
           <Activity className="h-5 w-5 text-emerald-400" strokeWidth={2.25} />

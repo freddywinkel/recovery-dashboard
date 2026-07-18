@@ -3,13 +3,14 @@ import { Panel } from './_shared'
 
 const STEPS = [
   'Open the Health app on your iPhone.',
-  'Tap your profile picture in the top-right corner.',
-  'Scroll down and tap "Export All Health Data".',
-  'Share the export.zip to this device, then drop it into the upload zone.',
+  'Tap your profile picture (top right).',
+  'Tap "Export All Health Data" and wait for the zip.',
+  'Share/AirDrop the zip to this device and drop it above.',
 ]
 
 /**
- * Static 4-step Apple Health export guide with an honest local-parsing note.
+ * Static 4-step Apple Health export guide with an honest local-parsing note
+ * and a quiet "large exports take a minute" footnote.
  */
 export function AppleGuide() {
   return (
@@ -35,9 +36,12 @@ export function AppleGuide() {
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-500" strokeWidth={2} />
         <p className="text-xs italic leading-5 text-zinc-500">
           Browsers can't read Apple Health directly — this app parses your export file locally;
-          your data never leaves the device.
+          nothing leaves the device.
         </p>
       </div>
+      <p className="mt-3 text-[11px] leading-4 text-zinc-600">
+        Large exports (hundreds of MB) can take a minute to parse — that's normal.
+      </p>
     </Panel>
   )
 }
