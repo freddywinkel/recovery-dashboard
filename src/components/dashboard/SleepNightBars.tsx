@@ -9,14 +9,29 @@ import {
   YAxis,
 } from 'recharts'
 import type { SleepNight } from '@/lib/types'
-import { AXIS_TICK, EmptyState, Panel, fmtDay, fmtTime } from './_shared'
+import {
+  AXIS_TICK,
+  EmptyState,
+  GRID_STROKE,
+  Panel,
+  REFERENCE_STROKE,
+  TOOLTIP_LABEL_STYLE,
+  TOOLTIP_STYLE,
+  ZONE,
+  fmtDay,
+  fmtTime,
+} from './_shared'
 
-/** Fixed semantic stage palette (independent of the zone accent trio). */
+/**
+ * Stage palette in the Noordzeemist register: deep/REM borrow the calm zone
+ * hues (euca / apricot), light is a recessive ink-soft wash, wake a soft
+ * terracotta veil. Fixed semantic mapping, independent of zone thresholds.
+ */
 const STAGE_COLOR = {
-  deep: '#818cf8', // indigo-400
-  rem: '#a78bfa', // violet-400
-  light: '#71717a', // zinc-500
-  wake: 'rgba(251, 113, 133, 0.45)', // rose-400 @ 45%
+  deep: ZONE.high.hex, // euca — restorative depth
+  rem: ZONE.medium.hex, // apricot — warm secondary
+  light: 'rgba(169, 183, 176, 0.38)', // ink-soft @ 38% — neutral, recessive
+  wake: 'rgba(205, 122, 95, 0.45)', // terracotta @ 45%
 } as const
 
 const MAX_NIGHTS = 14
@@ -52,12 +67,12 @@ function SleepTip({
   if (!active || !payload || payload.length === 0) return null
   const n = payload[0].payload
   return (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs shadow-lg">
+    <div className="px-3 py-2 text-xs" style={TOOLTIP_STYLE}>
       <div className="flex items-baseline justify-between gap-6">
-        <span className="font-medium text-zinc-100">{n.label}</span>
-        <span className="tabular-nums text-zinc-300">{n.asleepH.toFixed(1)} h asleep</span>
+        <span className="font-medium">{n.label}</span>
+        <span className="tabular-nums">{n.asleepH.toFixed(1)} h asleep</span>
       </div>
-      <div className="mt-0.5 tabular-nums text-zinc-500">
+      <div className="mt-0.5 tabular-nums" style={TOOLTIP_LABEL_STYLE}>
         {n.startTime} – {n.endTime}
         {n.efficiency != null ? ` · ${n.efficiency}% efficiency` : ''}
       </div>
@@ -72,10 +87,8 @@ function SleepTip({
         ).map(([name, hrs, color]) => (
           <div key={name} className="flex items-center gap-1.5">
             <span className="h-2 w-2 shrink-0 rounded-sm" style={{ backgroundColor: color }} />
-            <span className="w-10 text-zinc-500">{name}</span>
-            <span className="flex-1 text-right tabular-nums text-zinc-200">
-              {hrs.toFixed(1)} h
-            </span>
+            <span className="w-10 text-ink-soft">{name}</span>
+            <span className="flex-1 text-right tabular-nums">{hrs.toFixed(1)} h</span>
           </div>
         ))}
       </div>
@@ -134,7 +147,7 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
                 domain={[0, maxT]}
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: '#27272a' }}
+                axisLine={{ stroke: GRID_STROKE }}
                 tickFormatter={(v: number) => `${v}h`}
               />
               <YAxis
@@ -145,12 +158,12 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
                 tickLine={false}
                 axisLine={false}
               />
-              <Tooltip content={<SleepTip />} cursor={{ fill: 'rgba(63,63,70,0.15)' }} />
+              <Tooltip content={<SleepTip />} cursor={{ fill: 'rgba(143, 180, 163, 0.08)' }} />
               <ReferenceLine
                 x={8}
-                stroke="#52525b"
+                stroke={REFERENCE_STROKE}
                 strokeDasharray="4 4"
-                label={{ value: '8h', position: 'top', fill: '#71717a', fontSize: 10 }}
+                label={{ value: '8h', position: 'top', fill: AXIS_TICK.fill, fontSize: 10 }}
               />
               {/* outer ends rounded: first segment on the left, last on the right */}
               <Bar
@@ -172,7 +185,7 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
                 <LabelList
                   dataKey="asleepH"
                   position="right"
-                  fill="#a1a1aa"
+                  fill={AXIS_TICK.fill}
                   fontSize={11}
                   formatter={(v: unknown) => `${Number(v).toFixed(1)}h`}
                 />
@@ -183,7 +196,7 @@ export function SleepNightBars({ nights }: { nights: SleepNight[] }) {
             {STAGES.map(([name, color]) => (
               <span
                 key={name}
-                className="flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/60 px-2 py-0.5 text-[10px] text-zinc-400"
+                className="flex items-center gap-1.5 rounded-full border border-line bg-dune/60 px-2 py-0.5 text-[10px] text-ink-soft"
               >
                 <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: color }} />
                 {name}

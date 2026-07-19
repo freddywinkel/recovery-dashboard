@@ -10,16 +10,28 @@ import {
   YAxis,
 } from 'recharts'
 import type { RecoveryDay } from '@/lib/types'
-import { AXIS_TICK, EmptyState, Panel, ZONE_HEX, fmtDay, median } from './_shared'
+import {
+  AXIS_TICK,
+  EmptyState,
+  GRID_STROKE,
+  Panel,
+  REFERENCE_STROKE,
+  TOOLTIP_LABEL_STYLE,
+  TOOLTIP_STYLE,
+  ZONE,
+  ZONE_HEX,
+  fmtDay,
+  median,
+} from './_shared'
 
 interface RecoveryTrendChartProps {
   days: RecoveryDay[]
 }
 
 function zoneOf(score: number): string {
-  if (score < 34) return ZONE_HEX.red
-  if (score < 67) return ZONE_HEX.amber
-  return ZONE_HEX.green
+  if (score < 34) return ZONE_HEX.low
+  if (score < 67) return ZONE_HEX.medium
+  return ZONE_HEX.high
 }
 
 function TrendTip({
@@ -35,9 +47,9 @@ function TrendTip({
   const score = Number(payload[0].value)
   if (!Number.isFinite(score)) return null
   return (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs shadow-lg">
-      <div className="text-zinc-500">{String(label)}</div>
-      <div className="mt-1 flex items-center gap-1.5 tabular-nums text-zinc-100">
+    <div style={TOOLTIP_STYLE} className="px-3 py-2">
+      <div style={TOOLTIP_LABEL_STYLE}>{String(label)}</div>
+      <div className="mt-1 flex items-center gap-1.5 tabular-nums">
         <span
           className="h-2 w-2 shrink-0 rounded-full"
           style={{ backgroundColor: zoneOf(score) }}
@@ -49,9 +61,10 @@ function TrendTip({
 }
 
 /**
- * Recovery score over time: emerald area (30% → 0 gradient, 1.75px line) on
- * zone reference bands (0–33 rose / 34–66 amber / 67–100 emerald), horizontal-
- * only grid, dashed median, Y fixed 0–100, tooltip with a colored zone dot.
+ * Recovery score over time: euca area (30% → 0 gradient, 1.75px line) on soft
+ * zone reference bands (0–33 terracotta / 34–66 apricot / 67–100 euca),
+ * horizontal-only grid, dashed median, Y fixed 0–100, raised tooltip with a
+ * colored zone dot.
  */
 export function RecoveryTrendChart({ days }: RecoveryTrendChartProps) {
   const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date))
@@ -67,23 +80,23 @@ export function RecoveryTrendChart({ days }: RecoveryTrendChartProps) {
           <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
               <linearGradient id="recoveryTrendFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={ZONE_HEX.green} stopOpacity={0.3} />
-                <stop offset="100%" stopColor={ZONE_HEX.green} stopOpacity={0} />
+                <stop offset="0%" stopColor={ZONE_HEX.high} stopOpacity={0.3} />
+                <stop offset="100%" stopColor={ZONE_HEX.high} stopOpacity={0} />
               </linearGradient>
             </defs>
-            {/* zone bands */}
-            <ReferenceArea y1={0} y2={33.5} fill={ZONE_HEX.red} fillOpacity={0.07} />
-            <ReferenceArea y1={33.5} y2={66.5} fill={ZONE_HEX.amber} fillOpacity={0.07} />
-            <ReferenceArea y1={66.5} y2={100} fill={ZONE_HEX.green} fillOpacity={0.07} />
-            <CartesianGrid horizontal vertical={false} stroke="#27272a" strokeOpacity={0.5} />
+            {/* zone bands — pre-tinted soft fills at half strength (≈ old 7% raw-hex intensity) */}
+            <ReferenceArea y1={0} y2={33.5} fill={ZONE.low.soft} fillOpacity={0.5} />
+            <ReferenceArea y1={33.5} y2={66.5} fill={ZONE.medium.soft} fillOpacity={0.5} />
+            <ReferenceArea y1={66.5} y2={100} fill={ZONE.high.soft} fillOpacity={0.5} />
+            <CartesianGrid horizontal vertical={false} stroke={GRID_STROKE} />
             {med != null ? (
-              <ReferenceLine y={med} stroke="#71717a" strokeDasharray="4 4" strokeWidth={1} />
+              <ReferenceLine y={med} stroke={REFERENCE_STROKE} strokeDasharray="4 4" strokeWidth={1} />
             ) : null}
             <XAxis
               dataKey="label"
               tick={AXIS_TICK}
               tickLine={false}
-              axisLine={{ stroke: '#27272a' }}
+              axisLine={{ stroke: GRID_STROKE }}
               minTickGap={24}
             />
             <YAxis
@@ -93,11 +106,11 @@ export function RecoveryTrendChart({ days }: RecoveryTrendChartProps) {
               tickLine={false}
               axisLine={false}
             />
-            <Tooltip content={<TrendTip />} cursor={{ stroke: '#3f3f46' }} />
+            <Tooltip content={<TrendTip />} cursor={{ stroke: REFERENCE_STROKE, strokeOpacity: 0.35 }} />
             <Area
               type="monotone"
               dataKey="score"
-              stroke={ZONE_HEX.green}
+              stroke={ZONE_HEX.high}
               strokeWidth={1.75}
               fill="url(#recoveryTrendFill)"
               dot={false}

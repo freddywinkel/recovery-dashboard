@@ -2,40 +2,94 @@ import type { CSSProperties, ReactNode } from 'react'
 import { format, parseISO } from 'date-fns'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
-/** Zone accent hex trio — the only accents allowed in the dashboard. */
-export const ZONE_HEX = {
-  green: '#34d399', // emerald-400
-  amber: '#fbbf24', // amber-400
-  red: '#fb7185', // rose-400
+/**
+ * Zone system — Noir Clinical × Noordzeemist.
+ * high = euca, medium = apricot, low = terracotta (muted, never harsh red).
+ * `hex`  — raw chart stroke/fill color (recharts needs hex/rgba, not Tailwind classes)
+ * `soft` — matching tint fill (zone reference areas, badge backgrounds)
+ * `deep` — readable text/icon color on top of `soft`
+ */
+export const ZONE = {
+  high: {
+    hex: '#8fb4a3', // euca
+    soft: 'rgba(143, 180, 163, 0.18)', // euca-tint
+    deep: '#9dbfb0', // euca-deep
+    label: 'Recovered',
+  },
+  medium: {
+    hex: '#d9a88b', // apricot
+    soft: 'rgba(217, 168, 139, 0.15)', // apricot-soft
+    deep: '#e0b79c', // ap-deep
+    label: 'Strained',
+  },
+  low: {
+    hex: '#cd7a5f', // terracotta
+    soft: 'rgba(205, 122, 95, 0.16)', // terracotta-soft
+    deep: '#dfa08b', // terra-deep
+    label: 'At risk',
+  },
 } as const
 
-/** Shared dark recharts tooltip chrome (zinc-900 bg, zinc-800 border, tabular values). */
-export const TOOLTIP_STYLE: CSSProperties = {
-  backgroundColor: '#18181b', // zinc-900
-  border: '1px solid #27272a', // zinc-800
-  borderRadius: 8,
-  fontSize: 12,
-  color: '#e4e4e7', // zinc-200
-  fontVariantNumeric: 'tabular-nums',
-  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
+export type ZoneKey = keyof typeof ZONE // 'high' | 'medium' | 'low'
+
+/** Tailwind pill classes per zone (tint bg + deep text) — for badges, delta pills, legend chips. */
+export const ZONE_PILL: Record<ZoneKey, string> = {
+  high: 'bg-eucatint text-euca-deep',
+  medium: 'bg-apricot-soft text-ap-deep',
+  low: 'bg-terracotta-soft text-terra-deep',
 }
 
-export const TOOLTIP_LABEL_STYLE: CSSProperties = { color: '#a1a1aa', marginBottom: 2 }
+/**
+ * Zone accent hexes for recharts strokes/fills.
+ * Semantic keys high/medium/low are canonical; the legacy keys green/amber/red
+ * mirror the data model (`RecoveryDay.zone`) and map onto the same colors.
+ */
+export const ZONE_HEX = {
+  high: ZONE.high.hex,
+  medium: ZONE.medium.hex,
+  low: ZONE.low.hex,
+  green: ZONE.high.hex,
+  amber: ZONE.medium.hex,
+  red: ZONE.low.hex,
+} as const
 
-export const AXIS_TICK = { fill: '#71717a', fontSize: 11 } as const
+/** Shared recharts chrome — raised tooltip on hairline border, ink text, lift shadow. */
+export const TOOLTIP_STYLE: CSSProperties = {
+  backgroundColor: '#333d38', // raised
+  border: '1px solid rgba(255, 255, 255, 0.09)', // line
+  borderRadius: 14,
+  fontSize: 12,
+  color: '#edf1ed', // ink
+  fontVariantNumeric: 'tabular-nums',
+  boxShadow: '0 5px 12px -4px rgba(0, 0, 0, 0.4)', // lift
+}
+
+export const TOOLTIP_LABEL_STYLE: CSSProperties = { color: '#a9b7b0', marginBottom: 2 } // ink-soft
+
+export const AXIS_TICK = { fill: '#a9b7b0', fontSize: 11 } as const // ink-soft
+
+/** Chart grid lines — a touch subtler than the card hairline. */
+export const GRID_STROKE = 'rgba(255, 255, 255, 0.06)'
+
+/** Dashed reference lines (medians, targets) inside charts. */
+export const REFERENCE_STROKE = '#a9b7b0' // ink-soft
+
+/** Ring/bar track behind a zone-colored value. */
+export const TRACK_HEX = '#29322e' // dune
 
 /** Centered empty state used by every chart when there is nothing to plot. */
 export function EmptyState({ height = 180 }: { height?: number }) {
   return (
-    <div className="flex items-center justify-center text-sm text-zinc-500" style={{ height }}>
+    <div className="flex items-center justify-center text-sm text-ink-soft" style={{ height }}>
       No data yet
     </div>
   )
 }
 
 /**
- * Standard dashboard panel: subtle gradient surface (zinc-900/70 → zinc-900/40),
- * 1px zinc-800/80 border, rounded-xl, 12px zinc-400 title with optional right slot.
+ * Standard dashboard panel: sand surface, 1px hairline border, 22px radius,
+ * soft layered shadow. Title is a Noordzeemist eyebrow (11.5px extrabold
+ * uppercase, euca-deep) with an optional right slot.
  */
 export function Panel({
   title,
@@ -50,11 +104,11 @@ export function Panel({
   className?: string
 }) {
   return (
-    <Card
-      className={`rounded-xl border-zinc-800/80 bg-gradient-to-b from-zinc-900/70 to-zinc-900/40 ${className}`}
-    >
+    <Card className={className}>
       <CardHeader className="flex-row items-center justify-between space-y-0 pb-2 pt-4">
-        <CardTitle className="text-xs font-medium text-zinc-400">{title}</CardTitle>
+        <CardTitle className="text-[11.5px] font-extrabold uppercase tracking-[0.13em] text-euca-deep">
+          {title}
+        </CardTitle>
         {right ? <div className="shrink-0">{right}</div> : null}
       </CardHeader>
       <CardContent className="pb-4">{children}</CardContent>

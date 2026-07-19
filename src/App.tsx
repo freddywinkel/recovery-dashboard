@@ -73,10 +73,10 @@ export default function App() {
   // ---- Initial-load states -------------------------------------------------
   if (loading && !dataset) {
     return (
-      <div className="dark flex min-h-dvh items-center justify-center bg-zinc-950 text-zinc-100">
+      <div className="dark flex min-h-dvh items-center justify-center bg-mist text-ink">
         <div className="flex flex-col items-center gap-3">
-          <Spinner className="size-6 text-emerald-400" />
-          <p className="text-sm text-zinc-500">Loading demo data…</p>
+          <Spinner className="size-6 text-euca-deep" />
+          <p className="text-sm text-ink-soft">Loading demo data…</p>
         </div>
       </div>
     )
@@ -84,13 +84,13 @@ export default function App() {
 
   if (!dataset) {
     return (
-      <div className="dark flex min-h-dvh items-center justify-center bg-zinc-950 px-6 text-zinc-100">
-        <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 text-center">
-          <TriangleAlert className="mx-auto h-6 w-6 text-amber-400" strokeWidth={2} />
-          <h2 className="mt-3 text-base font-medium text-zinc-100">
+      <div className="dark flex min-h-dvh items-center justify-center bg-mist px-6 text-ink">
+        <div className="w-full max-w-md rounded-card border border-line bg-sand p-6 text-center shadow-card">
+          <TriangleAlert className="mx-auto h-6 w-6 text-apricot" strokeWidth={2} />
+          <h2 className="mt-3 text-base font-medium text-ink">
             Could not load the demo dataset
           </h2>
-          <p className="mt-1 text-sm text-zinc-500">{error ?? 'Unknown error'}</p>
+          <p className="mt-1 text-sm text-ink-soft">{error ?? 'Unknown error'}</p>
           <Button className="mt-4" variant="outline" onClick={retryDemo}>
             Try again
           </Button>
@@ -223,17 +223,17 @@ export default function App() {
   const latestDay = report?.latest
 
   return (
-    <div className="dark min-h-dvh overflow-x-clip bg-zinc-950 text-zinc-100 [font-variant-numeric:tabular-nums]">
+    <div className="dark min-h-dvh overflow-x-clip bg-mist text-ink [font-variant-numeric:tabular-nums]">
       <AppHeader dataset={dataset} />
 
       <main className="mx-auto w-full max-w-6xl px-6 py-6">
         <Tabs defaultValue="overview">
-          <TabsList className="flex h-11 w-full max-w-full overflow-x-auto border border-zinc-800 bg-zinc-900/60 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <TabsList className="flex h-11 w-full max-w-full justify-start overflow-x-auto rounded-2xl border border-line bg-sand [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TABS.map((m) => (
               <TabsTrigger
                 key={m.id}
                 value={m.id}
-                className="shrink-0 gap-2 data-[state=active]:bg-zinc-800 data-[state=active]:text-zinc-50"
+                className="shrink-0 gap-2 data-[state=active]:bg-eucatint data-[state=active]:text-euca-deep"
               >
                 <m.icon className="h-4 w-4" strokeWidth={2} />
                 {m.label}
@@ -247,7 +247,7 @@ export default function App() {
                 {latestDay ? (
                   <>
                     <RecoveryRing score={latestDay.score} zone={latestDay.zone} size={190} />
-                    <p className="mt-2 text-center text-xs tabular-nums text-zinc-500">
+                    <p className="mt-2 text-center text-xs tabular-nums text-ink-soft">
                       {latestDay.sleepDebtMin != null && latestDay.sleepDebtMin > 0
                         ? `Sleep debt ${fmtMinutes(latestDay.sleepDebtMin)}`
                         : 'No sleep debt'}
@@ -300,7 +300,7 @@ export default function App() {
                     error={error}
                     success={success}
                   />
-                  <p className="mt-3 text-xs leading-5 text-zinc-500">
+                  <p className="mt-3 text-xs leading-5 text-ink-soft">
                     Everything is parsed locally in your browser — nothing leaves this device. A
                     successful import replaces the currently loaded dataset.
                   </p>
@@ -316,10 +316,10 @@ export default function App() {
                   <ol className="space-y-3">
                     {GOOGLE_STEPS.map((s, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-medium tabular-nums text-zinc-300">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dune text-[11px] font-medium tabular-nums text-ink">
                           {i + 1}
                         </span>
-                        <span className="text-sm leading-5 text-zinc-300">{s}</span>
+                        <span className="text-sm leading-5 text-ink-soft">{s}</span>
                       </li>
                     ))}
                   </ol>
@@ -330,16 +330,16 @@ export default function App() {
           </TabsContent>
         </Tabs>
 
-        {/* Zone accent legend: emerald / amber / rose are the only accent colors */}
-        <footer className="mt-10 flex flex-wrap items-center gap-5 border-t border-zinc-900 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-xs text-zinc-600">
+        {/* Zone accent legend: euca / apricot / terracotta are the only accent colors */}
+        <footer className="mt-10 flex flex-wrap items-center gap-5 border-t border-line pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-xs text-ink-soft">
           <span className="flex items-center gap-1.5 whitespace-nowrap">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" /> green — recovered
+            <span className="h-2 w-2 rounded-full bg-euca" /> Recovered
           </span>
           <span className="flex items-center gap-1.5 whitespace-nowrap">
-            <span className="h-2 w-2 rounded-full bg-amber-400" /> amber — strained
+            <span className="h-2 w-2 rounded-full bg-apricot" /> Strained
           </span>
           <span className="flex items-center gap-1.5 whitespace-nowrap">
-            <span className="h-2 w-2 rounded-full bg-rose-400" /> red — at risk
+            <span className="h-2 w-2 rounded-full bg-terracotta" /> At risk
           </span>
         </footer>
       </main>

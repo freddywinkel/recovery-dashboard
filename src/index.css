@@ -2,78 +2,138 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Noir Clinical × Noordzeemist — design tokens (dark-only app)
+   Palette & type ported from Koers "Noordzeemist" (.dark).
+   Solid colors are RGB triplets so Tailwind opacity modifiers
+   (e.g. bg-euca/10) keep working; tints/hairlines are pre-mixed
+   rgba — never add an /opacity modifier to those.
+   ============================================================ */
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    /* ---- Noordzeemist dark palette (source of truth) ---- */
+    --mist: 32 40 38; /* #202826 — app background */
+    --dune: 41 50 46; /* #29322e — tint surfaces, chips, inactive fills */
+    --sand: 42 51 47; /* #2a332f — card surface, tab bar */
+    --raised: 51 61 56; /* #333d38 — elevated surface, popovers, inputs */
+    --ink: 237 241 237; /* #edf1ed — primary text */
+    --ink-soft: 169 183 176; /* #a9b7b0 — secondary text */
+    --euca: 143 180 163; /* #8fb4a3 — primary accent, zone HIGH */
+    --euca-deep: 157 191 176; /* #9dbfb0 — eyebrows, active tab, text on eucatint */
+    --apricot: 217 168 139; /* #d9a88b — warm accent, zone MEDIUM */
+    --ap-deep: 224 183 156; /* #e0b79c — text/icons on apricot-soft */
+    --terracotta: 205 122 95; /* #cd7a5f — muted low-zone accent (never harsh red) */
+    --terra-deep: 223 160 139; /* #dfa08b — text/icons on terracotta-soft */
+    --btn-bg: 143 180 163; /* #8fb4a3 — primary button fill (euca) */
+    --btn-ink: 32 48 42; /* #20302a — text on primary button */
+
+    /* ---- Pre-mixed rgba tokens (use as-is, no /opacity) ---- */
+    --euca-tint: rgb(143 180 163 / 0.18); /* active pill, soft accent fill */
+    --apricot-soft: rgb(217 168 139 / 0.15); /* warm tint fill */
+    --apricot-border: rgb(217 168 139 / 0.35); /* thin warm edge */
+    --terracotta-soft: rgb(205 122 95 / 0.16); /* low-zone tint fill */
+    --line: rgb(255 255 255 / 0.09); /* hairlines */
+
+    /* ---- Elevation ---- */
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px -10px rgba(0, 0, 0, 0.3);
+    --lift-shadow: 0 5px 12px -4px rgba(0, 0, 0, 0.4);
+
+    /* ---- shadcn semantic tokens mapped onto Noordzeemist (HSL triplets) ---- */
+    --background: 165 11% 14%; /* mist #202826 */
+    --foreground: 120 13% 94%; /* ink #edf1ed */
+    --card: 153 10% 18%; /* sand #2a332f */
+    --card-foreground: 120 13% 94%; /* ink */
+    --popover: 150 9% 22%; /* raised #333d38 */
+    --popover-foreground: 120 13% 94%; /* ink */
+    --primary: 152 20% 63%; /* euca #8fb4a3 */
+    --primary-foreground: 158 20% 16%; /* btn-ink #20302a */
+    --secondary: 153 10% 18%; /* dune #29322e */
+    --secondary-foreground: 120 13% 94%; /* ink */
+    --muted: 153 10% 18%; /* dune */
+    --muted-foreground: 150 9% 69%; /* ink-soft #a9b7b0 */
+    --accent: 150 9% 22%; /* raised */
+    --accent-foreground: 120 13% 94%; /* ink */
+    --destructive: 15 52% 59%; /* terracotta #cd7a5f */
+    --destructive-foreground: 158 20% 16%; /* btn-ink (dark text reads better on terracotta) */
+    /* NOTE: tailwind maps `border` → var(--line) and `input`/`ring` → RGB triplets;
+       the HSL triplets below only remain for raw var() consumers (e.g. sonner). */
+    --border: 160 6% 23%; /* hairline white @ 9% pre-blended on sand ≈ #363e3b */
+    --input: 150 9% 22%; /* raised */
+    --ring: 152 20% 63%; /* euca focus ring */
     --radius: 0.625rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 165 11% 14%;
+    --sidebar-foreground: 120 13% 94%;
+    --sidebar-primary: 152 20% 63%;
+    --sidebar-primary-foreground: 158 20% 16%;
+    --sidebar-accent: 150 9% 22%;
+    --sidebar-accent-foreground: 120 13% 94%;
+    --sidebar-border: 150 9% 22%;
+    --sidebar-ring: 152 20% 63%;
   }
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* iPhone fix: vertical scroll only; `clip` (not `hidden`) keeps position:sticky working */
+  html,
+  body,
+  #root {
+    overflow-x: clip;
+  }
+
   html,
   body {
-    background-color: #09090b;
+    background-color: #202826; /* mist — matches theme-color, no flash before CSS vars resolve */
   }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-mist font-sans text-ink;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+}
+
+/* ---------- Reusable Noordzeemist components ---------- */
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-sand p-[18px] shadow-card;
+  }
+  .card-title {
+    @apply font-display text-xl font-semibold tracking-[-0.01em] text-ink;
+  }
+  .eyebrow {
+    @apply text-[11.5px] font-extrabold uppercase tracking-[0.13em] text-euca-deep;
+  }
+  .sub {
+    @apply text-[13.5px] leading-body text-ink-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-dune px-3 py-[7px] text-xs font-extrabold text-ink;
+  }
+  .chip-warm {
+    @apply bg-apricot-soft text-ap-deep;
+  }
+  .chip-low {
+    @apply bg-terracotta-soft text-terra-deep;
+  }
+  .btn-primary {
+    @apply flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-btn px-[18px] py-[14px] text-[15px] font-extrabold text-btn-ink shadow-btn transition-transform active:scale-[0.99];
+  }
+  .btn-secondary {
+    @apply flex min-h-[44px] items-center justify-center gap-2 rounded-2xl bg-dune px-4 py-2.5 text-sm font-extrabold text-ink transition-transform active:scale-[0.99];
+  }
+  .screen-stack {
+    @apply flex flex-col gap-3.5 px-[18px] pb-6 pt-5;
+  }
+  .input-soft {
+    @apply min-h-[44px] w-full rounded-2xl border border-line bg-raised px-4 py-2.5 text-[15px] text-ink placeholder:text-ink-soft placeholder:opacity-60;
   }
 }

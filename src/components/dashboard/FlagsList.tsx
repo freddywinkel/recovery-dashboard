@@ -16,16 +16,17 @@ const KIND_ICON: Record<Marker['kind'], LucideIcon> = {
 }
 
 const KIND_STYLE: Record<Marker['kind'], { text: string; bg: string }> = {
-  danger: { text: 'text-rose-400', bg: 'bg-rose-400/10' },
-  warning: { text: 'text-amber-400', bg: 'bg-amber-400/10' },
-  positive: { text: 'text-emerald-400', bg: 'bg-emerald-400/10' },
-  info: { text: 'text-zinc-400', bg: 'bg-zinc-400/10' },
+  danger: { text: 'text-terra-deep', bg: 'bg-terracotta-soft' },
+  warning: { text: 'text-ap-deep', bg: 'bg-apricot-soft' },
+  positive: { text: 'text-euca-deep', bg: 'bg-eucatint' },
+  info: { text: 'text-ink-soft', bg: 'bg-dune' },
 }
 
 /**
  * Timeline of engine flags: left rail with the kind icon in a 22px circle on
- * a 10% tone bg, connected by a zinc-800 line; date in 11px zinc-500 tabular
- * above the label. Optional "Engine notes" block (Sparkles icon) at the end.
+ * a soft zone-tinted bg (chip-low / chip-warm / chip tones — no harsh red),
+ * connected by a hairline; date in 11px ink-soft tabular above the label.
+ * Optional "Engine notes" block (Sparkles icon) at the end.
  */
 export function FlagsList({ markers, notes }: FlagsListProps) {
   const hasNotes = (notes?.length ?? 0) > 0
@@ -33,7 +34,7 @@ export function FlagsList({ markers, notes }: FlagsListProps) {
   return (
     <Panel title="Flags & markers">
       {markers.length === 0 && !hasNotes ? (
-        <div className="flex h-24 items-center justify-center text-sm text-zinc-500">
+        <div className="flex h-24 items-center justify-center text-sm text-ink-soft">
           No flags yet
         </div>
       ) : (
@@ -52,13 +53,13 @@ export function FlagsList({ markers, notes }: FlagsListProps) {
                       >
                         <Icon className={`h-3 w-3 ${style.text}`} strokeWidth={2.2} />
                       </span>
-                      {!last ? <span className="mt-1 w-px flex-1 bg-zinc-800" /> : null}
+                      {!last ? <span className="mt-1 w-px flex-1 bg-line" /> : null}
                     </span>
                     <span className={`min-w-0 flex-1 ${last ? '' : 'pb-4'}`}>
-                      <span className="block text-[11px] leading-4 tabular-nums text-zinc-500">
+                      <span className="block text-[11px] leading-4 tabular-nums text-ink-soft">
                         {fmtDay(m.date)}
                       </span>
-                      <span className="mt-0.5 block text-sm leading-5 text-zinc-300">
+                      <span className="mt-0.5 block text-sm leading-5 text-ink">
                         {m.label}
                       </span>
                     </span>
@@ -69,14 +70,14 @@ export function FlagsList({ markers, notes }: FlagsListProps) {
           ) : null}
 
           {hasNotes ? (
-            <div className={markers.length > 0 ? 'mt-4 border-t border-zinc-800 pt-4' : ''}>
-              <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-400">
-                <Sparkles className="h-3.5 w-3.5 text-zinc-500" strokeWidth={2} />
+            <div className={markers.length > 0 ? 'mt-4 border-t border-line pt-4' : ''}>
+              <div className="flex items-center gap-1.5 text-xs font-medium text-ink">
+                <Sparkles className="h-3.5 w-3.5 text-ink-soft" strokeWidth={2} />
                 Engine notes
               </div>
               <ul className="mt-2 space-y-1.5">
                 {notes!.map((n, i) => (
-                  <li key={i} className="text-xs italic leading-5 text-zinc-500">
+                  <li key={i} className="text-xs italic leading-5 text-ink-soft">
                     {n}
                   </li>
                 ))}

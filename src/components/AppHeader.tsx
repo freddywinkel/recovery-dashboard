@@ -8,36 +8,36 @@ interface AppHeaderProps {
 
 export function AppHeader({ dataset }: AppHeaderProps) {
   return (
-    <header className="flex items-center justify-between border-b border-zinc-800 px-6 py-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))]">
+    <header className="flex items-center justify-between border-b border-line px-6 py-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))]">
       <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 ring-1 ring-emerald-500/30">
-          <Activity className="h-5 w-5 text-emerald-400" strokeWidth={2.25} />
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-eucatint ring-1 ring-euca/30">
+          <Activity className="h-5 w-5 text-euca-deep" strokeWidth={2.25} />
         </div>
         <div>
-          <h1 className="text-lg font-semibold tracking-tight text-zinc-50">Recover</h1>
-          <p className="text-xs text-zinc-500">Personal health recovery dashboard</p>
+          <h1 className="font-display text-lg font-semibold tracking-[-0.01em] text-ink">Recover</h1>
+          <p className="text-xs text-ink-soft">Personal health recovery dashboard</p>
         </div>
       </div>
 
       {/* Source badge slot — populated once a dataset is loaded */}
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2">
         {dataset ? (
           <>
             <Badge
               variant="outline"
-              className="hidden border-zinc-700 bg-zinc-900 font-mono text-[11px] tabular-nums text-zinc-400 sm:inline-flex"
+              className="hidden border-line bg-sand font-mono text-[11px] tabular-nums text-ink-soft sm:inline-flex"
             >
               {dataset.source} · {dataset.dateRange.start} → {dataset.dateRange.end}
             </Badge>
             <Badge
               variant="outline"
-              className="border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+              className="max-w-full shrink border-euca/40 bg-eucatint text-euca-deep"
             >
-              {dataset.displayName}
+              <span className="truncate">{dataset.displayName}</span>
             </Badge>
           </>
         ) : (
-          <Badge variant="outline" className="border-zinc-700 bg-zinc-900 text-zinc-500">
+          <Badge variant="outline" className="border-line bg-sand text-ink-soft">
             No data source
           </Badge>
         )}

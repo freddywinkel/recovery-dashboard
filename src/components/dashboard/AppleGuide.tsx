@@ -22,24 +22,27 @@ export function AppleGuide() {
         </span>
       }
     >
-      <ol className="space-y-3">
+      <ol className="space-y-2.5">
         {STEPS.map((s, i) => (
-          <li key={i} className="flex items-start gap-3">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-medium tabular-nums text-zinc-300">
+          <li
+            key={i}
+            className="flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-eucatint font-display text-sm font-semibold tabular-nums text-euca-deep">
               {i + 1}
             </span>
-            <span className="text-sm leading-5 text-zinc-300">{s}</span>
+            <span className="text-sm leading-5 text-ink">{s}</span>
           </li>
         ))}
       </ol>
-      <div className="mt-5 flex items-start gap-2 rounded-md border border-zinc-800 bg-zinc-950/60 px-3 py-2.5">
-        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-500" strokeWidth={2} />
-        <p className="text-xs italic leading-5 text-zinc-500">
+      <div className="mt-4 flex items-start gap-2 rounded-2xl border border-line bg-dune px-3 py-2.5">
+        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-euca-deep" strokeWidth={2} />
+        <p className="text-xs italic leading-5 text-ink-soft">
           Browsers can't read Apple Health directly — this app parses your export file locally;
           nothing leaves the device.
         </p>
       </div>
-      <p className="mt-3 text-[11px] leading-4 text-zinc-600">
+      <p className="mt-3 text-[11px] leading-4 text-ink-soft/70">
         Large exports (hundreds of MB) can take a minute to parse — that's normal.
       </p>
     </Panel>

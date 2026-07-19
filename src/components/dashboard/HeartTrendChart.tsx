@@ -11,7 +11,9 @@ import type { DailyMetrics } from '@/lib/types'
 import {
   AXIS_TICK,
   EmptyState,
+  GRID_STROKE,
   Panel,
+  REFERENCE_STROKE,
   TOOLTIP_LABEL_STYLE,
   TOOLTIP_STYLE,
   ZONE_HEX,
@@ -49,13 +51,16 @@ function Series({
   const fillId = `${dataKey}Fill`
   return (
     <div>
-      <div className="mb-1 flex items-center gap-4 text-[11px] text-zinc-500">
+      <div className="mb-1 flex items-center gap-4 text-[11px] text-ink-soft">
         <span className="flex items-center gap-1.5">
-          <span className="h-0.5 w-4 rounded" style={{ backgroundColor: color }} />
+          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
           {name} ({unit})
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-0 w-4 border-t border-dashed border-zinc-500" />
+          <span
+            className="h-0 w-4 border-t border-dashed"
+            style={{ borderColor: REFERENCE_STROKE }}
+          />
           7-day median
         </span>
       </div>
@@ -71,7 +76,7 @@ function Series({
             dataKey="label"
             tick={AXIS_TICK}
             tickLine={false}
-            axisLine={{ stroke: '#27272a' }}
+            axisLine={{ stroke: GRID_STROKE }}
             minTickGap={24}
           />
           <YAxis
@@ -84,7 +89,7 @@ function Series({
           <Tooltip
             contentStyle={TOOLTIP_STYLE}
             labelStyle={TOOLTIP_LABEL_STYLE}
-            cursor={{ stroke: '#3f3f46' }}
+            cursor={{ stroke: REFERENCE_STROKE, strokeOpacity: 0.35 }}
             formatter={(v: unknown) => [`${v} ${unit}`]}
           />
           <Area
@@ -103,7 +108,7 @@ function Series({
             type="monotone"
             dataKey={medKey}
             name="7-day median"
-            stroke="#71717a"
+            stroke={REFERENCE_STROKE}
             strokeDasharray="4 4"
             strokeWidth={1.2}
             dot={false}
@@ -115,8 +120,8 @@ function Series({
 }
 
 /**
- * Stacked twin charts: HRV (ms, emerald) and resting HR (bpm, rose), each an
- * area with a 12% → 0 gradient fill and a dashed zinc 7-day median.
+ * Stacked twin charts: HRV (ms, euca) and resting HR (bpm, apricot), each an
+ * area with a soft gradient fill and a dashed ink-soft 7-day median.
  * Missing days render as gaps.
  */
 export function HeartTrendChart({ daily }: HeartTrendChartProps) {
@@ -146,7 +151,7 @@ export function HeartTrendChart({ daily }: HeartTrendChartProps) {
               dataKey="hrv"
               medKey="hrvMed"
               name="HRV"
-              color={ZONE_HEX.green}
+              color={ZONE_HEX.high}
               unit="ms"
             />
           ) : null}
@@ -156,7 +161,7 @@ export function HeartTrendChart({ daily }: HeartTrendChartProps) {
               dataKey="rhr"
               medKey="rhrMed"
               name="Resting HR"
-              color={ZONE_HEX.red}
+              color={ZONE_HEX.medium}
               unit="bpm"
             />
           ) : null}

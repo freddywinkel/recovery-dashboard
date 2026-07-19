@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { ZONE_HEX } from './_shared'
+import { TRACK_HEX, ZONE_HEX, ZONE_PILL } from './_shared'
 
 type Zone = 'green' | 'amber' | 'red'
 
@@ -9,6 +9,13 @@ const ZONE_LABEL: Record<Zone, string> = {
   red: 'Low',
 }
 
+/** Data zones map onto the Noordzeemist zone system: green = high, amber = medium, red = low. */
+const ZONE_PILL_BY_ZONE: Record<Zone, string> = {
+  green: ZONE_PILL.high,
+  amber: ZONE_PILL.medium,
+  red: ZONE_PILL.low,
+}
+
 interface RecoveryRingProps {
   score: number
   zone: Zone
@@ -16,9 +23,10 @@ interface RecoveryRingProps {
 }
 
 /**
- * SVG radial recovery gauge: 260° arc with rounded caps, soft zone-colored
- * glow behind the arc, a hairline inner track, 40px+ tabular score, and a
- * zone-colored label chip (10% tone bg) below.
+ * SVG radial recovery gauge — the Noordzeemist hero ring: 260° zone-colored
+ * arc with rounded caps on a dune track, soft zone glow behind the arc, a
+ * hairline inner track, a Fraunces tabular score numeral, and a zone-tinted
+ * label pill below.
  */
 export function RecoveryRing({ score, zone, size = 160 }: RecoveryRingProps) {
   const clamped = Math.max(0, Math.min(100, score))
@@ -59,7 +67,7 @@ export function RecoveryRing({ score, zone, size = 160 }: RecoveryRingProps) {
           cy={cx}
           r={Math.max(1, r - stroke / 2 - 4)}
           fill="none"
-          stroke="#27272a" // zinc-800
+          stroke={TRACK_HEX}
           strokeWidth={1}
           opacity={0.6}
         />
@@ -69,12 +77,11 @@ export function RecoveryRing({ score, zone, size = 160 }: RecoveryRingProps) {
           cy={cx}
           r={r}
           fill="none"
-          stroke="#27272a" // zinc-800
+          stroke={TRACK_HEX}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={`${arc * c} ${c}`}
           transform={rotation}
-          opacity={0.7}
         />
         {/* value arc */}
         <circle
@@ -93,17 +100,14 @@ export function RecoveryRing({ score, zone, size = 160 }: RecoveryRingProps) {
           y={cx}
           textAnchor="middle"
           dominantBaseline="central"
-          fill="#fafafa" // zinc-50
+          className="fill-ink font-display font-semibold tracking-[-0.01em] tabular-nums"
           fontSize={Math.max(40, size * 0.27)}
-          fontWeight={600}
-          style={{ fontVariantNumeric: 'tabular-nums' }}
         >
           {shown}
         </text>
       </svg>
       <span
-        className="-mt-2 rounded-full px-2.5 py-0.5 text-[11px] font-medium"
-        style={{ color, backgroundColor: `${color}1a` }}
+        className={`-mt-2 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${ZONE_PILL_BY_ZONE[zone]}`}
       >
         {label}
       </span>

@@ -51,11 +51,11 @@ export function UploadZone({ onFile, busy = false, error = null, success = null 
   }
 
   const stateClass = busy
-    ? 'cursor-wait border-zinc-800 bg-zinc-900/40'
-    : `cursor-pointer hover:border-zinc-600 ${
+    ? 'cursor-wait border-line bg-sand'
+    : `cursor-pointer hover:border-euca/40 ${
         drag
-          ? 'border-emerald-500 bg-emerald-500/5'
-          : 'border-zinc-700 bg-zinc-900/40'
+          ? 'border-euca/40 bg-eucatint'
+          : 'border-line bg-sand'
       }`
 
   return (
@@ -73,31 +73,35 @@ export function UploadZone({ onFile, busy = false, error = null, success = null 
         }}
         onDragLeave={() => setDrag(false)}
         onDrop={onDrop}
-        className={`flex min-h-[180px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-6 py-10 text-center transition-colors duration-200 ${stateClass}`}
+        className={`flex min-h-[180px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-6 py-10 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:border-euca/40 ${stateClass}`}
       >
         {busy ? (
           <>
-            <Loader2 className="h-8 w-8 animate-spin text-zinc-400" strokeWidth={2} />
-            <div className="text-sm text-zinc-300">
+            <Loader2 className="h-8 w-8 animate-spin text-ink-soft" strokeWidth={2} />
+            <div className="text-sm text-ink">
               Parsing locally — nothing leaves this device
             </div>
           </>
         ) : (
           <>
-            <FileArchive
-              className={`h-8 w-8 transition-transform duration-200 ${
-                drag ? '-translate-y-1 text-emerald-400' : 'text-zinc-500'
+            <span
+              className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-200 ${
+                drag ? '-translate-y-1 bg-eucatint' : 'bg-dune'
               }`}
-              strokeWidth={2}
-            />
-            <div className={`text-sm font-medium ${drag ? 'text-emerald-300' : 'text-zinc-200'}`}>
+            >
+              <FileArchive
+                className={`h-5 w-5 ${drag ? 'text-euca-deep' : 'text-euca'}`}
+                strokeWidth={2}
+              />
+            </span>
+            <div className={`text-sm font-medium ${drag ? 'text-euca-deep' : 'text-ink'}`}>
               Drop your export zip here
             </div>
-            <div className="max-w-md text-xs leading-5 text-zinc-400">
+            <div className="max-w-md text-xs leading-5 text-ink-soft">
               The entire Google Takeout (Google Health) zip or Apple Health export.zip — no need to
               unzip anything.
             </div>
-            <div className="text-[11px] text-zinc-600">
+            <div className="text-[11px] text-ink-soft/70">
               .zip or .xml · parsed locally, never uploaded
             </div>
           </>
@@ -105,11 +109,11 @@ export function UploadZone({ onFile, busy = false, error = null, success = null 
       </div>
 
       {error && !busy ? (
-        <div className="mt-3 flex items-start gap-2 text-sm text-rose-400">
+        <div className="mt-3 flex items-start gap-2 text-sm text-terra-deep">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
           <div>
             <div>{error}</div>
-            <div className="mt-0.5 text-xs text-rose-400/70">
+            <div className="mt-0.5 text-xs text-terra-deep/70">
               Make sure it's the unmodified export zip
             </div>
           </div>
@@ -117,7 +121,7 @@ export function UploadZone({ onFile, busy = false, error = null, success = null 
       ) : null}
 
       {success && !busy && !error ? (
-        <div className="mt-3 flex items-center gap-2 text-sm text-emerald-400">
+        <div className="mt-3 flex items-center gap-2 text-sm text-euca-deep">
           <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={2} />
           {success}
         </div>

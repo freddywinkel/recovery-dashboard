@@ -3,7 +3,9 @@ import type { DailyMetrics } from '@/lib/types'
 import {
   AXIS_TICK,
   EmptyState,
+  GRID_STROKE,
   Panel,
+  REFERENCE_STROKE,
   TOOLTIP_LABEL_STYLE,
   TOOLTIP_STYLE,
   ZONE_HEX,
@@ -15,8 +17,8 @@ interface BodyCompChartProps {
 }
 
 /**
- * Weight (kg, emerald, with points, left axis) and body fat % (amber, right
- * axis) as gradient-filled areas with a shared dark tooltip. Missing days
+ * Weight (kg, euca, with points, left axis) and body fat % (apricot, right
+ * axis) as gradient-filled areas with a shared raised tooltip. Missing days
  * render as gaps.
  */
 export function BodyCompChart({ daily }: BodyCompChartProps) {
@@ -40,19 +42,19 @@ export function BodyCompChart({ daily }: BodyCompChartProps) {
             <AreaChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }}>
               <defs>
                 <linearGradient id="weightFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={ZONE_HEX.green} stopOpacity={0.15} />
-                  <stop offset="100%" stopColor={ZONE_HEX.green} stopOpacity={0} />
+                  <stop offset="0%" stopColor={ZONE_HEX.high} stopOpacity={0.15} />
+                  <stop offset="100%" stopColor={ZONE_HEX.high} stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="bodyFatFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={ZONE_HEX.amber} stopOpacity={0.12} />
-                  <stop offset="100%" stopColor={ZONE_HEX.amber} stopOpacity={0} />
+                  <stop offset="0%" stopColor={ZONE_HEX.medium} stopOpacity={0.12} />
+                  <stop offset="100%" stopColor={ZONE_HEX.medium} stopOpacity={0} />
                 </linearGradient>
               </defs>
               <XAxis
                 dataKey="label"
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: '#27272a' }}
+                axisLine={{ stroke: GRID_STROKE }}
                 minTickGap={24}
               />
               <YAxis
@@ -75,7 +77,7 @@ export function BodyCompChart({ daily }: BodyCompChartProps) {
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
                 labelStyle={TOOLTIP_LABEL_STYLE}
-                cursor={{ stroke: '#3f3f46' }}
+                cursor={{ stroke: REFERENCE_STROKE, strokeOpacity: 0.35 }}
                 formatter={(v: unknown, name: unknown) =>
                   name === 'Weight' ? [`${v} kg`, 'Weight'] : [`${v} %`, 'Body fat']
                 }
@@ -87,10 +89,10 @@ export function BodyCompChart({ daily }: BodyCompChartProps) {
                   type="monotone"
                   dataKey="weight"
                   name="Weight"
-                  stroke={ZONE_HEX.green}
+                  stroke={ZONE_HEX.high}
                   strokeWidth={1.8}
                   fill="url(#weightFill)"
-                  dot={{ r: 2, fill: ZONE_HEX.green, strokeWidth: 0 }}
+                  dot={{ r: 2, fill: ZONE_HEX.high, strokeWidth: 0 }}
                   connectNulls
                 />
               ) : null}
@@ -101,7 +103,7 @@ export function BodyCompChart({ daily }: BodyCompChartProps) {
                   type="monotone"
                   dataKey="bodyFat"
                   name="Body fat"
-                  stroke={ZONE_HEX.amber}
+                  stroke={ZONE_HEX.medium}
                   strokeWidth={1.6}
                   fill="url(#bodyFatFill)"
                   dot={false}
@@ -110,16 +112,19 @@ export function BodyCompChart({ daily }: BodyCompChartProps) {
               ) : null}
             </AreaChart>
           </ResponsiveContainer>
-          <div className="mt-2 flex items-center gap-4 text-[11px] text-zinc-500">
+          <div className="mt-2 flex items-center gap-4 text-[11px] text-ink-soft">
             {hasWeight ? (
               <span className="flex items-center gap-1.5">
-                <span className="h-0.5 w-4 rounded" style={{ backgroundColor: ZONE_HEX.green }} />
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: ZONE_HEX.high }} />
                 Weight (kg)
               </span>
             ) : null}
             {hasBodyFat ? (
               <span className="flex items-center gap-1.5">
-                <span className="h-0.5 w-4 rounded" style={{ backgroundColor: ZONE_HEX.amber }} />
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: ZONE_HEX.medium }}
+                />
                 Body fat (%)
               </span>
             ) : null}

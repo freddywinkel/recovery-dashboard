@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { SleepNight } from '@/lib/types'
-import { EmptyState, Panel, ZONE_HEX, fmtDay, fmtMinutes } from './_shared'
+import { EmptyState, Panel, TRACK_HEX, ZONE_HEX, fmtDay, fmtMinutes } from './_shared'
 
 interface SleepCellFieldProps {
   nights: SleepNight[]
@@ -8,7 +8,7 @@ interface SleepCellFieldProps {
   needMin?: number
 }
 
-const UNFILLED = 'rgba(63, 63, 70, 0.35)' // zinc-700 @ 35%
+const UNFILLED = TRACK_HEX // dune — empty hour cells sit on the standard track
 
 function cellColor(hoursAsleep: number): string {
   if (hoursAsleep < 6) return ZONE_HEX.red
@@ -25,8 +25,8 @@ const KEY = [
 /**
  * Pure CSS-grid heat field: one column per night, 8 cells of 1h each (scaled
  * to needMin), filled bottom-up, partial last cell via CSS gradient, color by
- * duration state (<6h rose, 6–7h amber, ≥7h emerald). Hovering a column gives
- * it a soft zone-colored highlight.
+ * duration state (<6h terracotta, 6–7h apricot, ≥7h euca). Hovering a column
+ * gives it a soft zone-colored highlight.
  */
 export function SleepCellField({ nights, needMin = 480 }: SleepCellFieldProps) {
   const sorted = [...nights].sort((a, b) => a.date.localeCompare(b.date))
@@ -76,7 +76,7 @@ export function SleepCellField({ nights, needMin = 480 }: SleepCellFieldProps) {
               </div>
             ))}
           </div>
-          <div className="mt-2 flex justify-between text-[10px] tabular-nums text-zinc-500">
+          <div className="mt-2 flex justify-between text-[10px] tabular-nums text-ink-soft">
             <span>{labels[0]}</span>
             {cols.length > 2 ? <span>{labels[mid]}</span> : null}
             {cols.length > 1 ? <span>{labels[labels.length - 1]}</span> : null}
@@ -85,7 +85,7 @@ export function SleepCellField({ nights, needMin = 480 }: SleepCellFieldProps) {
             {KEY.map(([label, color]) => (
               <span
                 key={label}
-                className="flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/60 px-2 py-0.5 text-[10px] tabular-nums text-zinc-400"
+                className="flex items-center gap-1.5 rounded-full border border-line bg-dune/60 px-2 py-0.5 text-[10px] tabular-nums text-ink-soft"
               >
                 <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: color }} />
                 {label}

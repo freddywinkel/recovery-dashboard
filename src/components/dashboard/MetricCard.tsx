@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { ZONE } from './_shared'
 
 type DeltaTone = 'up-bad' | 'down-bad' | 'good' | 'neutral'
 
@@ -11,10 +12,10 @@ interface MetricCardProps {
 }
 
 const TONE_PILL: Record<DeltaTone, string> = {
-  good: 'bg-emerald-400/10 text-emerald-400',
-  neutral: 'bg-zinc-400/10 text-zinc-400',
-  'up-bad': 'bg-rose-400/10 text-rose-400',
-  'down-bad': 'bg-rose-400/10 text-rose-400',
+  good: 'bg-eucatint text-euca-deep',
+  neutral: 'bg-dune text-ink-soft',
+  'up-bad': 'bg-terracotta-soft text-terra-deep',
+  'down-bad': 'bg-terracotta-soft text-terra-deep',
 }
 
 const TONE_GLYPH: Partial<Record<DeltaTone, string>> = {
@@ -38,11 +39,11 @@ function Sparkline({ values }: { values: number[] }) {
     .join(' ')
   return (
     <svg width={w} height={h} aria-hidden="true" className="shrink-0">
-      <polygon points={`${pts} ${w},${h} 0,${h}`} fill="#a1a1aa" opacity={0.1} />
+      <polygon points={`${pts} ${w},${h} 0,${h}`} fill={ZONE.high.hex} opacity={0.12} />
       <polyline
         points={pts}
         fill="none"
-        stroke="#a1a1aa"
+        stroke={ZONE.high.hex}
         strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -52,24 +53,27 @@ function Sparkline({ values }: { values: number[] }) {
 }
 
 /**
- * Compact KPI card: 12px zinc-400 label, 26px medium tabular zinc-50 value,
- * optional delta pill (10% tone bg, ▲/▼ for adverse moves) and inline
- * sparkline with a faint area fill. Border lightens on hover.
+ * Compact KPI card — the canonical Noordzeemist surface: sand card (22px,
+ * hairline, soft shadow), euca eyebrow label, Fraunces tabular value, optional
+ * zone-tinted delta pill (▲/▼ for adverse moves) and an euca sparkline with a
+ * faint area fill. Border warms to euca on hover.
  */
 export function MetricCard({ label, value, unit, delta, spark }: MetricCardProps) {
   return (
-    <Card className="border-zinc-800/80 bg-gradient-to-b from-zinc-900/70 to-zinc-900/40 transition-colors duration-150 hover:border-zinc-700">
+    <Card className="transition-colors duration-150 hover:border-euca/40">
       <CardHeader className="pb-1 pt-4">
-        <CardTitle className="text-xs font-medium text-zinc-400">{label}</CardTitle>
+        <CardTitle className="text-[11.5px] font-extrabold uppercase tracking-[0.13em] text-euca-deep">
+          {label}
+        </CardTitle>
       </CardHeader>
       <CardContent className="pb-4">
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-baseline gap-1">
-              <span className="text-[26px] font-medium leading-8 tabular-nums text-zinc-50">
+              <span className="font-display text-[26px] font-semibold leading-8 tracking-[-0.01em] tabular-nums text-ink">
                 {value}
               </span>
-              {unit ? <span className="text-sm text-zinc-500">{unit}</span> : null}
+              {unit ? <span className="text-sm text-ink-soft">{unit}</span> : null}
             </div>
             {delta ? (
               <div
